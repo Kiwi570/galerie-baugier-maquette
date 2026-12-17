@@ -1,0 +1,21 @@
+{
+  "client": "Galerie Baugier",
+  "activite": "culture",
+  "direction": "Cimaise blanche",
+  "date": "2026-12-17T13:12:57.558Z",
+  "images": [
+    {
+      "nom": "grok/salon-mur",
+      "fichier": "salon-mur.jpg",
+      "page": "oeuvres",
+      "emplacement": "Visionneuse des œuvres, bouton « Voir au mur » : la toile est posée par le code sur le mur vide, à l'échelle",
+      "role": "section-fond",
+      "format": "3:2",
+      "grok": "1168×784",
+      "priorite": "Conseillée",
+      "gabarit": "section-fond",
+      "pieges": [],
+      "consigne": "A calm contemporary living room seen perfectly straight on, eye level, symmetrical: a large empty matte off-white wall fills the upper two thirds of the frame, a low light-grey linen three-seat sofa about 2.2 metres wide is centred against the wall in the lower third, pale oak floor, soft natural daylight from the left, the wall is completely bare: no frames, no art, no shelves, no lamps on the wall, no plants, no text. Landscape composition, aspect ratio 3:2, quiet uncluttered area in the upper half for a title. Quiet contemporary fine-art photograph, like a plate in a museum exhibition catalogue, calm white gallery wall, generous daylight, quiet and precise mood, palette of off-white walls #F4F2EE, warm concrete grey, pale oak, small vermilion accent, soft diffuse daylight from a high window, tactile matte plaster, linen, pale oak, concrete, set in a private contemporary home on late spring, restrained colours so that the real artworks shown nearby will stand out, subtle film grain, generous negative space, photorealistic, no CGI look. No artwork, no painting, no drawing, no sculpture, no framed picture, no poster, no imitation of the artist's style, no people, no hands, nothing hanging on the walls. No text, no letters, no numbers, no logos, no brand names, no signage, no watermark, no signature, no recognizable person, no visible face, no real or famous people, not a specific real building or landmark."
+    }
+  ]
+}

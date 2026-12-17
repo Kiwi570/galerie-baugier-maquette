@@ -1,0 +1,45 @@
+{
+ "siteActuel": "www.baugier.com",
+ "pagesTypes": [
+  "/",
+  "/oeuvres",
+  "/atelier",
+  "/parcours"
+ ],
+ "effets": [
+  "toiles-retournees",
+  "lumiere-verriere",
+  "accrochage",
+  "trait-vautrin",
+  "annee-1985",
+  "villes-allumees",
+  "periodes",
+  "trajets",
+  "frise",
+  "vignette-demande"
+ ],
+ "lieuxReels": [
+  "Barjols",
+  "Brignoles",
+  "Nice",
+  "Paris",
+  "Louvre",
+  "Marseille",
+  "Aix-en-Provence",
+  "Salon-de-Provence",
+  "Draguignan",
+  "Florence",
+  "Garessio",
+  "Riyad",
+  "Sion",
+  "Gand",
+  "Aix-la-Chapelle",
+  "Menton",
+  "Cannes",
+  "Monaco",
+  "Toulon",
+  "Hyères",
+  "Salernes"
+ ],
+ "momentGestes": []
+}

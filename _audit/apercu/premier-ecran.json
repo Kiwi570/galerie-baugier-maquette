@@ -1,0 +1,12 @@
+[
+ {
+  "nom": "ordinateur",
+  "seul": 23,
+  "souris": 2
+ },
+ {
+  "nom": "telephone",
+  "seul": 24,
+  "souris": 0
+ }
+]

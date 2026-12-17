@@ -1,0 +1,39 @@
+{
+  "nom": "Galerie Baugier",
+  "adresse": "https://galerie-baugier-maquette.vercel.app",
+  "siteActuel": "www.baugier.com",
+  "version": 1,
+  "langues": [
+    "fr"
+  ],
+  "navigation": [
+    "accueil",
+    "oeuvres",
+    "atelier",
+    "parcours",
+    "contact"
+  ],
+  "actionEntete": {
+    "page": "contact"
+  },
+  "couleurs": {
+    "fond": "#f4f2ee",
+    "texte": "#1d1c1a",
+    "voile": "#23221f",
+    "ouverture": "#23221f",
+    "theme": "#f4f2ee"
+  },
+  "formeVoile": "rideau",
+  "contact": {
+    "telephone": "06 30 18 15 49",
+    "telephoneLien": "+33630181549",
+    "email": "baugier@aol.com",
+    "adresse": "207 rue des Tanneurs, 83670 Barjols"
+  },
+  "polices": [
+    "/assets/fonts/bodoni-moda.woff2",
+    "/assets/fonts/dm-sans.woff2"
+  ],
+  "imagePartage": "oeuvres/n1388-960.webp",
+  "curseur": false
+}

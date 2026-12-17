@@ -1,0 +1,206 @@
+{
+  "avertissements": [
+    "logo pris dans assets/images (logo.svg) : aucun logo dans donnees/images.json, vérifier que ce n'est pas celui du socle"
+  ],
+  "cartes": [
+    {
+      "page": "accueil",
+      "langue": "fr",
+      "fichier": "assets/partage/accueil-fr.jpg",
+      "gabarit": "droite",
+      "image": "oeuvres/n1388-1600.webp",
+      "poids": 58838,
+      "sujet": {
+        "x": 686,
+        "y": 90,
+        "l": 475,
+        "h": 540
+      },
+      "textes": [
+        {
+          "x": 64,
+          "y": 56,
+          "l": 280,
+          "h": 64
+        },
+        {
+          "x": 64,
+          "y": 202,
+          "l": 480,
+          "h": 258
+        },
+        {
+          "x": 64,
+          "y": 543,
+          "l": 480,
+          "h": 35
+        },
+        {
+          "x": 600,
+          "y": 0,
+          "l": 78,
+          "h": 630
+        }
+      ],
+      "recouvrement": 0
+    },
+    {
+      "page": "atelier",
+      "langue": "fr",
+      "fichier": "assets/partage/atelier-fr.jpg",
+      "gabarit": "plein",
+      "image": "atelier-galerie-1280.webp",
+      "poids": 83580,
+      "sujet": {
+        "x": 176,
+        "y": 61,
+        "l": 865,
+        "h": 239
+      },
+      "textes": [
+        {
+          "x": 64,
+          "y": 404,
+          "l": 820,
+          "h": 129
+        },
+        {
+          "x": 64,
+          "y": 547,
+          "l": 820,
+          "h": 35
+        },
+        {
+          "x": 1072,
+          "y": 518,
+          "l": 64,
+          "h": 64
+        }
+      ],
+      "recouvrement": 0
+    },
+    {
+      "page": "contact",
+      "langue": "fr",
+      "fichier": "assets/partage/contact-fr.jpg",
+      "gabarit": "droite",
+      "image": "tanneries-800.webp",
+      "poids": 78413,
+      "sujet": {
+        "x": 759,
+        "y": 268,
+        "l": 284,
+        "h": 260
+      },
+      "textes": [
+        {
+          "x": 64,
+          "y": 56,
+          "l": 280,
+          "h": 64
+        },
+        {
+          "x": 64,
+          "y": 267,
+          "l": 480,
+          "h": 129
+        },
+        {
+          "x": 64,
+          "y": 543,
+          "l": 480,
+          "h": 35
+        },
+        {
+          "x": 600,
+          "y": 0,
+          "l": 90,
+          "h": 630
+        }
+      ],
+      "recouvrement": 0
+    },
+    {
+      "page": "oeuvres",
+      "langue": "fr",
+      "fichier": "assets/partage/oeuvres-fr.jpg",
+      "gabarit": "droite",
+      "image": "oeuvres/n1368-1600.webp",
+      "poids": 52414,
+      "sujet": {
+        "x": 753,
+        "y": 88,
+        "l": 267,
+        "h": 238
+      },
+      "textes": [
+        {
+          "x": 64,
+          "y": 56,
+          "l": 280,
+          "h": 64
+        },
+        {
+          "x": 64,
+          "y": 267,
+          "l": 480,
+          "h": 129
+        },
+        {
+          "x": 64,
+          "y": 543,
+          "l": 480,
+          "h": 35
+        },
+        {
+          "x": 600,
+          "y": 0,
+          "l": 90,
+          "h": 630
+        }
+      ],
+      "recouvrement": 0
+    },
+    {
+      "page": "parcours",
+      "langue": "fr",
+      "fichier": "assets/partage/parcours-fr.jpg",
+      "gabarit": "droite",
+      "image": "baugier-a-sa-table-1500.webp",
+      "poids": 100530,
+      "sujet": {
+        "x": 860,
+        "y": 126,
+        "l": 263,
+        "h": 478
+      },
+      "textes": [
+        {
+          "x": 64,
+          "y": 56,
+          "l": 280,
+          "h": 64
+        },
+        {
+          "x": 64,
+          "y": 267,
+          "l": 480,
+          "h": 129
+        },
+        {
+          "x": 64,
+          "y": 543,
+          "l": 480,
+          "h": 35
+        },
+        {
+          "x": 600,
+          "y": 0,
+          "l": 90,
+          "h": 630
+        }
+      ],
+      "recouvrement": 0
+    }
+  ]
+}

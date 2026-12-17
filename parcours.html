@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr" data-v="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parcours de Marcel Baugier, peintre né à Barjols en 1946 · Galerie Baugier</title>
+<meta name="description" content="Biographie de Marcel Baugier, du Louvre aux constructions abstraites, textes critiques de Jean Vautrin, et ses expositions en France et à l’étranger.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://galerie-baugier-maquette.vercel.app/parcours">
+<style>:root{--fond:#f4f2ee;--texte:#1d1c1a;--voile-fond:#23221f;--ouverture-fond:#23221f}:root { --entete-h: 72px; --barres-h: 0px; } html { background: var(--fond); color: var(--texte); scrollbar-gutter: stable; } body { margin: 0; background: var(--fond); } html.js:not(.secours):not([data-arrivee="retour"]) [data-anime] { opacity: 0; } html.js:not(.secours):not([data-arrivee="retour"]) [data-anime].vu { opacity: 1; } [data-voile] { position: fixed; inset: 0; z-index: 900; background: var(--voile-fond); transform: translateY(100%); visibility: hidden; pointer-events: none; } html[data-arrivee="voile"]:not(.voile-leve):not(.secours) [data-voile] { transform: none; visibility: visible; } html.secours [data-voile] { visibility: hidden !important; } .ouverture-panneau { position: fixed; inset: 0; z-index: 850; display: none; place-content: center; justify-items: center; background: var(--ouverture-fond, var(--voile-fond)); color: var(--fond); text-align: center; } html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie) .ouverture-panneau { display: grid; } html.defilement-bloque, html.defilement-bloque body, html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie), html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie) body, html[data-arrivee="voile"]:not(.voile-leve):not(.secours), html[data-arrivee="voile"]:not(.voile-leve):not(.secours) body { overflow: hidden; } html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie) { background-color: var(--ouverture-fond, var(--voile-fond)); } html[data-arrivee="voile"]:not(.voile-leve):not(.secours) { background-color: var(--voile-fond); }</style>
+<script>(function () {
+var d = document.documentElement, ss = null, ls = null;
+try { ss = window.sessionStorage; ls = window.localStorage; } catch (e) {}
+d.classList.add('js');
+var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+var type = nav ? nav.type : 'navigate';
+var depart = null;
+try { depart = JSON.parse(ss.getItem('socle:depart') || 'null'); ss.removeItem('socle:depart'); } catch (e) {}
+if (depart && !(Date.now() - depart.t < 15000)) depart = null;
+var mode = type === 'back_forward' ? 'retour' : type === 'reload' ? 'intro' : depart ? 'voile' : 'intro';
+d.setAttribute('data-arrivee', mode);
+if (mode === 'voile' && depart.couleur) d.style.setProperty('--voile-fond', depart.couleur);
+if (type === 'reload' && 'scrollRestoration' in history) {
+history.scrollRestoration = 'manual';
+}
+try {
+var choisie = ls && ls.getItem('socle:langue');
+var langue = (d.lang || '').slice(0, 2);
+if (choisie && choisie !== langue && type === 'navigate' && !depart) {
+var alt = document.querySelector('link[rel="alternate"][hreflang="' + choisie + '"]');
+if (alt) location.replace(new URL(alt.href).pathname + location.search + location.hash);
+}
+} catch (e) {}
+setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('secours'); }, 2000);
+})();</script>
+<link rel="preload" href="/assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/socle.css?v=1">
+<link rel="stylesheet" href="/assets/css/site.css?v=1">
+<style>@font-face{font-family:'Bodoni Moda';src:local('Arial'),local('Helvetica Neue'),local('Helvetica'),local('DejaVu Sans'),local('Liberation Sans'),local('Noto Sans');unicode-range:U+202F}@font-face{font-family:'DM Sans';src:local('Arial'),local('Helvetica Neue'),local('Helvetica'),local('DejaVu Sans'),local('Liberation Sans'),local('Noto Sans');unicode-range:U+202F}@font-face{font-family:'Bodoni secours';src:local('Arial'),local('Helvetica Neue'),local('Helvetica'),local('DejaVu Sans'),local('Liberation Sans'),local('Noto Sans');unicode-range:U+202F}@font-face{font-family:'DM secours';src:local('Arial'),local('Helvetica Neue'),local('Helvetica'),local('DejaVu Sans'),local('Liberation Sans'),local('Noto Sans');unicode-range:U+202F}</style>
+<link rel="modulepreload" href="/assets/js/site.js?v=1">
+<link rel="modulepreload" href="/assets/js/socle/index.js?v=1">
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/assets/vendor/SplitText.min.js" defer></script>
+<script type="module" src="/assets/js/site.js?v=1"></script>
+<meta name="theme-color" content="#f4f2ee">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Galerie Baugier">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Parcours de Marcel Baugier, peintre né à Barjols en 1946 · Galerie Baugier">
+<meta property="og:description" content="Biographie de Marcel Baugier, du Louvre aux constructions abstraites, textes critiques de Jean Vautrin, et ses expositions en France et à l’étranger.">
+<meta property="og:url" content="https://galerie-baugier-maquette.vercel.app/parcours">
+<meta property="og:image" content="https://galerie-baugier-maquette.vercel.app/assets/partage/parcours-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marcel Baugier dans son atelier">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ArtGallery","name":"Galerie Baugier","url":"https://galerie-baugier-maquette.vercel.app/","telephone":"+33630181549","email":"baugier@aol.com","address":{"@type":"PostalAddress","streetAddress":"207 rue des Tanneurs","postalCode":"83670","addressLocality":"Barjols","addressCountry":"FR"},"founder":{"@type":"Person","name":"Marcel Baugier","birthDate":"1946-06-13","birthPlace":"Barjols","jobTitle":"Peintre"},"description":"Atelier-galerie du peintre abstrait Marcel Baugier, construit en 1985 dans une salle des anciennes tanneries de Barjols : 300 m², atelier et exposition."}</script>
+</head>
+<body id="haut">
+<div data-voile data-forme="rideau" aria-hidden="true"><div class="voile-contenu"><img src="/assets/images/logo-clair.svg" alt="" width="56" height="56"><span data-voile-libelle>Parcours</span></div></div>
+<div class="ouverture-panneau" data-ouverture aria-hidden="true">
+  <img class="ouverture-logo" src="/assets/images/logo-clair.svg" alt="" width="64" height="64" data-ouverture-objet>
+  <p class="ouverture-nom">Galerie Baugier</p>
+  <span class="ouverture-trait"></span>
+  <p class="ouverture-ligne">Atelier-galerie · Barjols</p>
+</div>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header data-entete>
+  <div class="entete-rangee">
+    <a class="entete-logo" href="/" aria-label="Galerie Baugier" data-libelle="Accueil">
+      <img src="/assets/images/logo.svg" alt="" width="36" height="36"><span>Galerie Baugier</span>
+    </a>
+    <nav data-nav aria-label="Navigation principale">
+      <ul><li><a href="/oeuvres" data-libelle="Œuvres">Œuvres</a></li><li><a href="/atelier" data-libelle="L’atelier">L’atelier</a></li><li><a href="/parcours" data-libelle="Parcours" aria-current="page">Parcours</a></li><li><a href="/contact" data-libelle="Contact">Contact</a></li></ul>
+    </nav>
+    <div class="entete-actions">
+      <a class="bouton" href="/contact" data-libelle="Contact">Venir à l’atelier</a>
+      <button type="button" data-menu-bouton aria-controls="menu" aria-expanded="false" data-libelle-ouvrir="Menu" data-libelle-fermer="Fermer"><span data-libelle-bouton>Menu</span></button>
+      <a class="menu-sansjs" href="#menu" data-menu-lien>Menu</a>
+    </div>
+  </div>
+</header>
+<script>/* Avant le premier affichage : rangées de la navigation (même règle que ajusterNav dans assets/js/socle/entete.js)
+   et hauteur réelle de l'en-tête, pour que rien ne saute quand le JavaScript du site prend la main. */
+(function () {
+  var h = document.documentElement, u = document.querySelector('[data-nav] ul'), e = document.querySelector('[data-entete]');
+  if (u) {
+    var deborde = function () { return u.scrollWidth > u.clientWidth + 1; }, c = deborde();
+    if (c && window.matchMedia('(min-width: 900px)').matches) {
+      h.classList.add('nav-deux-rangees'); c = deborde();
+      if (c) { h.classList.add('nav-deux-lignes'); var a = u.querySelector('a'); c = !a || u.getBoundingClientRect().height > a.getBoundingClientRect().height * 2.5; }
+      if (c) h.classList.remove('nav-deux-rangees', 'nav-deux-lignes');
+    }
+    if (c) h.classList.add('nav-compacte');
+  }
+  if (e) h.style.setProperty('--entete-h', Math.round(e.getBoundingClientRect().height) + 'px');
+})();</script>
+<span id="menu-ferme" aria-hidden="true"></span>
+<div id="menu" data-menu role="dialog" aria-modal="true" aria-label="Menu">
+  <p class="menu-sansjs-fermer"><a href="#menu-ferme">Fermer</a></p>
+  <ul><li style="--i:0"><a href="/" class="menu-lien" data-libelle="Accueil">Accueil</a></li><li style="--i:1"><a href="/oeuvres" class="menu-lien" data-libelle="Œuvres">Œuvres</a></li><li style="--i:2"><a href="/atelier" class="menu-lien" data-libelle="L’atelier">L’atelier</a></li><li style="--i:3"><a href="/parcours" class="menu-lien" data-libelle="Parcours" aria-current="page">Parcours</a></li><li style="--i:4"><a href="/contact" class="menu-lien" data-libelle="Contact">Contact</a></li></ul>
+  <p><a class="bouton" href="tel:+33630181549">Appeler 06 30 18 15 49</a></p>
+</div>
+<main id="contenu" tabindex="-1">
+<section class="pa-tete" id="debut">
+  <figure class="media pa-portrait" data-prioritaire data-iris-centre data-fx="zoom" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/baugier-a-sa-table-1500.webp" srcset="/assets/images/baugier-a-sa-table-480.webp 480w, /assets/images/baugier-a-sa-table-960.webp 960w, /assets/images/baugier-a-sa-table-1500.webp 1500w" sizes="(max-width: 760px) 100vw, 42vw" alt="Marcel Baugier à sa table de travail, dans l’atelier" width="1500" height="2000" fetchpriority="high" loading="eager" decoding="sync">
+  </picture>
+</figure>
+  <div class="pa-tete-texte">
+    <p class="pa-surtitre">Marcel Baugier, peintre</p>
+    <h1 data-anime="gsap" class="pa-titre"><span class="pa-ligne">Né à Barjols</span> <span class="pa-ligne pa-ligne--italique">en 1946</span></h1>
+    <p class="masque-ecran-bas">Il se destinait au cinéma ; il choisit les arts plastiques. Études à Paris, le Louvre, l’Italie, puis quarante ans de recherche sur la forme, la couleur et la surface, dans la ville où il est né.</p>
+    <p class="pa-tete-actions"><a class="bouton" href="#expositions" data-action-principale>Voir les expositions</a><span class="pa-info" data-info-cle>Professeur certifié d’arts plastiques dès 1971</span></p>
+  </div>
+</section>
+<section class="pa-frise conteneur" id="frise">
+  <h2 data-anime="lignes">De Barjols au Louvre, et retour</h2>
+  <div class="frise">
+    <span class="frise-trait" data-effet="frise" aria-hidden="true"></span>
+    <ol class="frise-liste">
+      <li class="frise-etape"><span class="frise-date">1946</span><p>Naissance à Barjols, le 13 juin.</p></li><li class="frise-etape"><span class="frise-date">1965</span><p>Baccalauréat au lycée Raynouard de Brignoles.</p></li><li class="frise-etape"><span class="frise-date">1967</span><p>Reçu au concours du professorat de dessin. Trois ans d’études à Paris ; il travaille au Louvre sur Delacroix, Poussin, Chardin, Rembrandt et les Primitifs, et rencontre Manessier, Bazaine et Estève.</p></li><li class="frise-etape"><span class="frise-date">1968</span><p>Certificats de perspective et d’anatomie, puis d’histoire de l’art (1969), de peinture-dessin et de décoration (1970).</p></li><li class="frise-etape"><span class="frise-date">1971</span><p>CAPES d’arts plastiques. Il enseigne à Marseille, Aix, Salon-de-Provence puis Barjols. Premiers séjours réguliers en Italie.</p></li><li class="frise-etape"><span class="frise-date">1972</span><p>Service national à Draguignan. Il peint des paysages, sous l’influence de Cézanne.</p></li><li class="frise-etape frise-etape--image"><span class="frise-date">1980</span><p>Période abstraite : recherches sur l’espace et la couleur, influences de Klee et de Matisse. Il quitte l’huile pour l’acrylique.</p><figure class="media frise-vignette" data-anime="rideau" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/oeuvres/d1980-97-1600.webp" srcset="/assets/images/oeuvres/d1980-97-480.webp 480w, /assets/images/oeuvres/d1980-97-960.webp 960w, /assets/images/oeuvres/d1980-97-1600.webp 1600w" sizes="120px" alt="Marcel Baugier, œuvre des années 1980" width="1600" height="1600" loading="lazy" decoding="async">
+  </picture>
+</figure></li><li class="frise-etape"><span class="frise-date">1985</span><p>Il construit son atelier-galerie dans les anciennes tanneries de Barjols.</p></li><li class="frise-etape frise-etape--image"><span class="frise-date">1990</span><p>Nouvelles techniques picturales ; recherche sur le rapport forme, couleur, surface. Ici, N°390, toile de 1992.</p><figure class="media frise-vignette" data-anime="rideau" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/oeuvres/n390-1600.webp" srcset="/assets/images/oeuvres/n390-480.webp 480w, /assets/images/oeuvres/n390-960.webp 960w, /assets/images/oeuvres/n390-1600.webp 1600w" sizes="120px" alt="Marcel Baugier, N°390, toile, 85 × 70 cm, 1992" width="1600" height="1942" loading="lazy" decoding="async">
+  </picture>
+</figure></li><li class="frise-etape frise-etape--image"><span class="frise-date">2003</span><p>Biennale internationale de Florence. Ici, N°585, toile de 2003.</p><figure class="media frise-vignette" data-anime="rideau" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/oeuvres/n585-1600.webp" srcset="/assets/images/oeuvres/n585-480.webp 480w, /assets/images/oeuvres/n585-960.webp 960w, /assets/images/oeuvres/n585-1600.webp 1600w" sizes="120px" alt="Marcel Baugier, N°585, toile, 81 × 65 cm, 2003" width="1600" height="2013" loading="lazy" decoding="async">
+  </picture>
+</figure></li><li class="frise-etape frise-etape--image"><span class="frise-date">2024</span><p>N°1388, la dernière toile numérotée du site.</p><figure class="media frise-vignette" data-anime="rideau" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/oeuvres/n1388-1600.webp" srcset="/assets/images/oeuvres/n1388-480.webp 480w, /assets/images/oeuvres/n1388-960.webp 960w, /assets/images/oeuvres/n1388-1600.webp 1600w" sizes="120px" alt="Marcel Baugier, N°1388, papier, 70 × 50 cm, 2024" width="1600" height="2408" loading="lazy" decoding="async">
+  </picture>
+</figure></li>
+    </ol>
+  </div>
+</section>
+<section class="pa-critiques fond-mur" id="critiques">
+  <div class="conteneur pa-critiques-grille">
+    <h2 data-anime="lignes">Ce qu’on en a écrit</h2>
+    <div class="pa-texte-critique">
+      <p data-anime>« Suivant le mot de Delacroix, “La nature est un dictionnaire”, il interroge les collines, les pins, la terre, qui lui fournissent les éléments de ses compositions, montées comme pierre à pierre, par plans réfléchis, à la limite de l’abstraction. »</p>
+      <p data-anime>« Au terme de ce parcours difficile, propre à toute démarche picturale sincère, se dessine, vers 1981, une voie plus précise, celle de la maturité naissante. »</p>
+      <p data-anime>« On lira dans une toile de Baugier les vestiges de son esquisse, apparaissant en teintes pures, aux dissonances masquées, dans les fissures ménagées entre les plans derniers posés. »</p>
+      <p class="pa-signature">Extraits du texte de présentation du site de l’artiste.</p>
+    </div>
+    <blockquote class="pa-vautrin">
+      <p class="pa-vautrin-phrase" data-anime="mots">« Marcel Baugier peint avec des couleurs charnelles ; il mélange la terre de Provence aux exigences de la construction, il est architecte de sa pensée et chromatiquement affectif. »</p>
+      <p data-anime>« Il est un peu le Matisse de l’abstraction. Son mûrissement, palpable au cours des années, le conduit inéluctablement à continuer d’explorer les friches de ses expériences réitérées. »</p>
+      <p data-anime>« J’aime l’ami et je n’en finis pas de découvrir le peintre. »</p>
+      <footer><cite>Jean Vautrin</cite>, écrivain, prix Goncourt</footer>
+    </blockquote>
+  </div>
+</section>
+<section class="pa-expos conteneur" id="expositions">
+  <h2 data-anime="lignes">Expositions</h2>
+  <ul class="pa-dates" data-anime="cascade">
+    <li><span class="pa-annee">1988</span><span>Garessio (Italie)</span></li><li><span class="pa-annee">1989</span><span>Salon d’Automne, Paris</span></li><li><span class="pa-annee">2003</span><span>Biennale internationale de Florence</span></li>
+  </ul>
+  <div class="pa-regions" data-anime="cascade">
+    <div class="pa-region"><h3>Paris</h3><ul><li>GMAC Bastille</li><li>Galerie Leitner</li><li>Salon international du petit format</li><li>Salon des Indépendants</li><li>Salon d’Automne (1989)</li><li>Salon Révélations</li><li>Vente à l’Hôtel Drouot</li></ul></div><div class="pa-region"><h3>Côte d’Azur et Monaco</h3><ul><li>Cannes, Galerie Michelle Champetier</li><li>Menton, Musée des Beaux-Arts, chapelle Saint-Jacques</li><li>Nice, Art Jonction International (deux fois)</li><li>La Seyne-sur-Mer, Villa Tamaris Pacha</li><li>Monaco, Art Center</li></ul></div><div class="pa-region"><h3>Var</h3><ul><li>Draguignan, galerie Le Hangart, « ETE Contemporain »</li><li>Brignoles, Galerie D.A.R.D</li><li>Toulon, galeries Zagart et Remp’Arts</li><li>Lorgues, Galerie Atlan</li><li>Hyères, Espace 3000</li><li>La Garde, mairie et « Art et création »</li><li>La Garde-Freinet</li><li>Saint-Maximin</li><li>Entrecasteaux</li></ul></div><div class="pa-region"><h3>Provence et ailleurs en France</h3><ul><li>Marseille, Atelier Garnier et Galerie Intermezzo</li><li>Avignon, Galerie Aura des Arts et Helios Galerie</li><li>Aix-en-Provence, Galerie Karina Piluso</li><li>Gréoux-les-Bains</li><li>Forcalquier</li><li>Gueugnon, château d’Aux</li></ul></div><div class="pa-region"><h3>À l’étranger</h3><ul><li>Aix-la-Chapelle, Galerie Hanni Jantzen</li><li>Gand, Lineart</li><li>Sion (Suisse), Espace Ambuel</li><li>Riyad, ambassade de France</li><li>Garessio (Italie), 1988</li><li>Florence, Biennale internationale, 2003</li></ul></div><div class="pa-region"><h3>En permanence</h3><ul><li>Galerie Le 5, Ribérac</li><li>Musée Terra Rossa, Salernes</li><li>L’atelier-galerie de Barjols</li></ul></div>
+  </div>
+  <p class="pa-note">Liste du site de l’artiste : seules trois expositions y sont datées.</p>
+</section>
+<section class="pa-suite fond-beton" id="suite">
+  <div class="conteneur pa-suite-grille">
+    <p class="pa-suite-phrase" data-anime="lignes">Les toiles se voient en vrai, à Barjols.</p>
+    <p class="pa-suite-actions"><a href="/oeuvres" class="bouton" data-libelle="Œuvres">Voir les œuvres</a><a href="/atelier" class="bouton bouton--contour" data-libelle="L’atelier">L’atelier</a></p>
+  </div>
+</section>
+</main>
+<footer class="pied" id="pied">
+  <div class="conteneur pied-grille">
+    <div>
+      <p><strong>Galerie Baugier</strong></p>
+      <p>207 rue des Tanneurs, 83670 Barjols<br><a href="tel:+33630181549">06 30 18 15 49</a><br><a href="mailto:baugier@aol.com">baugier@aol.com</a></p>
+    </div>
+    <nav aria-label="Sommaire">
+      <p><strong>Sommaire</strong></p>
+      <ul><li><a href="/" data-libelle="Accueil">Accueil</a></li><li><a href="/oeuvres" data-libelle="Œuvres">Œuvres</a></li><li><a href="/atelier" data-libelle="L’atelier">L’atelier</a></li><li><a href="/parcours" data-libelle="Parcours" aria-current="page">Parcours</a></li><li><a href="/contact" data-libelle="Contact">Contact</a></li></ul>
+    </nav>
+    <div>
+      <p><strong>Sur cette page</strong></p>
+      <ul>
+        <li><a href="#haut" data-sans-transition>Retour en haut</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="conteneur pied-bas"><p>Mentions légales · à compléter<br>Politique de confidentialité · à compléter</p><p>Maquette : formulaires et demandes simulés, rien n’est envoyé.</p><p>© Galerie Baugier</p></div>
+</footer>
+<div data-barre-fixe>
+  <a class="bouton bouton--contour" href="tel:+33630181549">Appeler</a>
+  <a class="bouton" href="/contact" data-libelle="Contact">Venir à l’atelier</a>
+</div>
+</body>
+</html>

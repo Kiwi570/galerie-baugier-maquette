@@ -1,0 +1,16 @@
+{
+  "villes": ["Paris", "Florence", "Riyad", "Sion", "Gand", "Aix-la-Chapelle", "Garessio", "Monaco", "Menton", "Nice", "Cannes", "Marseille", "Avignon", "Aix-en-Provence", "Toulon", "Hyères", "Draguignan", "Forcalquier", "Gueugnon"],
+  "dates": [
+    { "annee": "1988", "lieu": "Garessio (Italie)" },
+    { "annee": "1989", "lieu": "Salon d’Automne, Paris" },
+    { "annee": "2003", "lieu": "Biennale internationale de Florence" }
+  ],
+  "regions": [
+    { "nom": "Paris", "lieux": ["GMAC Bastille", "Galerie Leitner", "Salon international du petit format", "Salon des Indépendants", "Salon d’Automne (1989)", "Salon Révélations", "Vente à l’Hôtel Drouot"] },
+    { "nom": "Côte d’Azur et Monaco", "lieux": ["Cannes, Galerie Michelle Champetier", "Menton, Musée des Beaux-Arts, chapelle Saint-Jacques", "Nice, Art Jonction International (deux fois)", "La Seyne-sur-Mer, Villa Tamaris Pacha", "Monaco, Art Center"] },
+    { "nom": "Var", "lieux": ["Draguignan, galerie Le Hangart, « ETE Contemporain »", "Brignoles, Galerie D.A.R.D", "Toulon, galeries Zagart et Remp’Arts", "Lorgues, Galerie Atlan", "Hyères, Espace 3000", "La Garde, mairie et « Art et création »", "La Garde-Freinet", "Saint-Maximin", "Entrecasteaux"] },
+    { "nom": "Provence et ailleurs en France", "lieux": ["Marseille, Atelier Garnier et Galerie Intermezzo", "Avignon, Galerie Aura des Arts et Helios Galerie", "Aix-en-Provence, Galerie Karina Piluso", "Gréoux-les-Bains", "Forcalquier", "Gueugnon, château d’Aux"] },
+    { "nom": "À l’étranger", "lieux": ["Aix-la-Chapelle, Galerie Hanni Jantzen", "Gand, Lineart", "Sion (Suisse), Espace Ambuel", "Riyad, ambassade de France", "Garessio (Italie), 1988", "Florence, Biennale internationale, 2003"] },
+    { "nom": "En permanence", "lieux": ["Galerie Le 5, Ribérac", "Musée Terra Rossa, Salernes", "L’atelier-galerie de Barjols"] }
+  ]
+}

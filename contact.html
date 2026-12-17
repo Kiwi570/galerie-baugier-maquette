@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr" data-v="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venir à l’atelier ou demander une œuvre · Galerie Baugier</title>
+<meta name="description" content="Adresse, téléphone et e-mail de la Galerie Baugier, 207 rue des Tanneurs à Barjols, et demande d’informations sur une œuvre.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://galerie-baugier-maquette.vercel.app/contact">
+<style>:root{--fond:#f4f2ee;--texte:#1d1c1a;--voile-fond:#23221f;--ouverture-fond:#23221f}:root { --entete-h: 72px; --barres-h: 0px; } html { background: var(--fond); color: var(--texte); scrollbar-gutter: stable; } body { margin: 0; background: var(--fond); } html.js:not(.secours):not([data-arrivee="retour"]) [data-anime] { opacity: 0; } html.js:not(.secours):not([data-arrivee="retour"]) [data-anime].vu { opacity: 1; } [data-voile] { position: fixed; inset: 0; z-index: 900; background: var(--voile-fond); transform: translateY(100%); visibility: hidden; pointer-events: none; } html[data-arrivee="voile"]:not(.voile-leve):not(.secours) [data-voile] { transform: none; visibility: visible; } html.secours [data-voile] { visibility: hidden !important; } .ouverture-panneau { position: fixed; inset: 0; z-index: 850; display: none; place-content: center; justify-items: center; background: var(--ouverture-fond, var(--voile-fond)); color: var(--fond); text-align: center; } html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie) .ouverture-panneau { display: grid; } html.defilement-bloque, html.defilement-bloque body, html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie), html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie) body, html[data-arrivee="voile"]:not(.voile-leve):not(.secours), html[data-arrivee="voile"]:not(.voile-leve):not(.secours) body { overflow: hidden; } html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie) { background-color: var(--ouverture-fond, var(--voile-fond)); } html[data-arrivee="voile"]:not(.voile-leve):not(.secours) { background-color: var(--voile-fond); }</style>
+<script>(function () {
+var d = document.documentElement, ss = null, ls = null;
+try { ss = window.sessionStorage; ls = window.localStorage; } catch (e) {}
+d.classList.add('js');
+var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+var type = nav ? nav.type : 'navigate';
+var depart = null;
+try { depart = JSON.parse(ss.getItem('socle:depart') || 'null'); ss.removeItem('socle:depart'); } catch (e) {}
+if (depart && !(Date.now() - depart.t < 15000)) depart = null;
+var mode = type === 'back_forward' ? 'retour' : type === 'reload' ? 'intro' : depart ? 'voile' : 'intro';
+d.setAttribute('data-arrivee', mode);
+if (mode === 'voile' && depart.couleur) d.style.setProperty('--voile-fond', depart.couleur);
+if (type === 'reload' && 'scrollRestoration' in history) {
+history.scrollRestoration = 'manual';
+}
+try {
+var choisie = ls && ls.getItem('socle:langue');
+var langue = (d.lang || '').slice(0, 2);
+if (choisie && choisie !== langue && type === 'navigate' && !depart) {
+var alt = document.querySelector('link[rel="alternate"][hreflang="' + choisie + '"]');
+if (alt) location.replace(new URL(alt.href).pathname + location.search + location.hash);
+}
+} catch (e) {}
+setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('secours'); }, 2000);
+})();</script>
+<link rel="preload" href="/assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/socle.css?v=1">
+<link rel="stylesheet" href="/assets/css/site.css?v=1">
+<style>@font-face{font-family:'Bodoni Moda';src:local('Arial'),local('Helvetica Neue'),local('Helvetica'),local('DejaVu Sans'),local('Liberation Sans'),local('Noto Sans');unicode-range:U+202F}@font-face{font-family:'DM Sans';src:local('Arial'),local('Helvetica Neue'),local('Helvetica'),local('DejaVu Sans'),local('Liberation Sans'),local('Noto Sans');unicode-range:U+202F}@font-face{font-family:'Bodoni secours';src:local('Arial'),local('Helvetica Neue'),local('Helvetica'),local('DejaVu Sans'),local('Liberation Sans'),local('Noto Sans');unicode-range:U+202F}@font-face{font-family:'DM secours';src:local('Arial'),local('Helvetica Neue'),local('Helvetica'),local('DejaVu Sans'),local('Liberation Sans'),local('Noto Sans');unicode-range:U+202F}</style>
+<link rel="modulepreload" href="/assets/js/site.js?v=1">
+<link rel="modulepreload" href="/assets/js/socle/index.js?v=1">
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/assets/vendor/SplitText.min.js" defer></script>
+<script type="module" src="/assets/js/site.js?v=1"></script>
+<meta name="theme-color" content="#f4f2ee">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Galerie Baugier">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Venir à l’atelier ou demander une œuvre · Galerie Baugier">
+<meta property="og:description" content="Adresse, téléphone et e-mail de la Galerie Baugier, 207 rue des Tanneurs à Barjols, et demande d’informations sur une œuvre.">
+<meta property="og:url" content="https://galerie-baugier-maquette.vercel.app/contact">
+<meta property="og:image" content="https://galerie-baugier-maquette.vercel.app/assets/partage/contact-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Contact de la Galerie Baugier">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ArtGallery","name":"Galerie Baugier","url":"https://galerie-baugier-maquette.vercel.app/","telephone":"+33630181549","email":"baugier@aol.com","address":{"@type":"PostalAddress","streetAddress":"207 rue des Tanneurs","postalCode":"83670","addressLocality":"Barjols","addressCountry":"FR"},"founder":{"@type":"Person","name":"Marcel Baugier","birthDate":"1946-06-13","birthPlace":"Barjols","jobTitle":"Peintre"},"description":"Atelier-galerie du peintre abstrait Marcel Baugier, construit en 1985 dans une salle des anciennes tanneries de Barjols : 300 m², atelier et exposition."}</script>
+</head>
+<body id="haut">
+<div data-voile data-forme="rideau" aria-hidden="true"><div class="voile-contenu"><img src="/assets/images/logo-clair.svg" alt="" width="56" height="56"><span data-voile-libelle>Contact</span></div></div>
+<div class="ouverture-panneau" data-ouverture aria-hidden="true">
+  <img class="ouverture-logo" src="/assets/images/logo-clair.svg" alt="" width="64" height="64" data-ouverture-objet>
+  <p class="ouverture-nom">Galerie Baugier</p>
+  <span class="ouverture-trait"></span>
+  <p class="ouverture-ligne">Atelier-galerie · Barjols</p>
+</div>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header data-entete>
+  <div class="entete-rangee">
+    <a class="entete-logo" href="/" aria-label="Galerie Baugier" data-libelle="Accueil">
+      <img src="/assets/images/logo.svg" alt="" width="36" height="36"><span>Galerie Baugier</span>
+    </a>
+    <nav data-nav aria-label="Navigation principale">
+      <ul><li><a href="/oeuvres" data-libelle="Œuvres">Œuvres</a></li><li><a href="/atelier" data-libelle="L’atelier">L’atelier</a></li><li><a href="/parcours" data-libelle="Parcours">Parcours</a></li><li><a href="/contact" data-libelle="Contact" aria-current="page">Contact</a></li></ul>
+    </nav>
+    <div class="entete-actions">
+      <a class="bouton" href="/contact" data-libelle="Contact">Venir à l’atelier</a>
+      <button type="button" data-menu-bouton aria-controls="menu" aria-expanded="false" data-libelle-ouvrir="Menu" data-libelle-fermer="Fermer"><span data-libelle-bouton>Menu</span></button>
+      <a class="menu-sansjs" href="#menu" data-menu-lien>Menu</a>
+    </div>
+  </div>
+</header>
+<script>/* Avant le premier affichage : rangées de la navigation (même règle que ajusterNav dans assets/js/socle/entete.js)
+   et hauteur réelle de l'en-tête, pour que rien ne saute quand le JavaScript du site prend la main. */
+(function () {
+  var h = document.documentElement, u = document.querySelector('[data-nav] ul'), e = document.querySelector('[data-entete]');
+  if (u) {
+    var deborde = function () { return u.scrollWidth > u.clientWidth + 1; }, c = deborde();
+    if (c && window.matchMedia('(min-width: 900px)').matches) {
+      h.classList.add('nav-deux-rangees'); c = deborde();
+      if (c) { h.classList.add('nav-deux-lignes'); var a = u.querySelector('a'); c = !a || u.getBoundingClientRect().height > a.getBoundingClientRect().height * 2.5; }
+      if (c) h.classList.remove('nav-deux-rangees', 'nav-deux-lignes');
+    }
+    if (c) h.classList.add('nav-compacte');
+  }
+  if (e) h.style.setProperty('--entete-h', Math.round(e.getBoundingClientRect().height) + 'px');
+})();</script>
+<span id="menu-ferme" aria-hidden="true"></span>
+<div id="menu" data-menu role="dialog" aria-modal="true" aria-label="Menu">
+  <p class="menu-sansjs-fermer"><a href="#menu-ferme">Fermer</a></p>
+  <ul><li style="--i:0"><a href="/" class="menu-lien" data-libelle="Accueil">Accueil</a></li><li style="--i:1"><a href="/oeuvres" class="menu-lien" data-libelle="Œuvres">Œuvres</a></li><li style="--i:2"><a href="/atelier" class="menu-lien" data-libelle="L’atelier">L’atelier</a></li><li style="--i:3"><a href="/parcours" class="menu-lien" data-libelle="Parcours">Parcours</a></li><li style="--i:4"><a href="/contact" class="menu-lien" data-libelle="Contact" aria-current="page">Contact</a></li></ul>
+  <p><a class="bouton" href="tel:+33630181549">Appeler 06 30 18 15 49</a></p>
+</div>
+<main id="contenu" tabindex="-1">
+<section class="ct-tete conteneur" id="debut">
+  <div class="ct-coord">
+    <h1 data-anime="gsap" class="ct-titre"><span class="ct-ligne">Venir</span> <span class="ct-ligne ct-ligne--italique">à l’atelier</span></h1>
+    <p class="ct-adresse" data-iris-centre data-info-cle>207 rue des Tanneurs<br>83670 Barjols</p>
+    <p class="ct-actions"><a class="bouton" href="tel:+33630181549" data-action-principale>Appeler 06 30 18 15 49</a></p>
+    <p class="ct-email"><a href="mailto:baugier@aol.com">baugier@aol.com</a></p>
+    <p class="ct-horaires">Ouvert toute l’année, tous les jours, selon l’office de tourisme. Un appel avant de venir est le plus sûr.</p>
+  </div>
+  <form data-formulaire class="formulaire ct-form" action="#" novalidate>
+    <h2 class="ct-form-titre" data-anime="lignes">Écrire à l’atelier</h2>
+    <div class="ct-vignette" data-vignette hidden data-effet="vignette-demande"><p data-vignette-texte></p></div>
+    <div class="champ"><label for="f-sujet">Votre demande</label>
+      <select id="f-sujet" name="sujet">
+        <option value="visite">Préparer une visite</option>
+        <option value="oeuvre">Une œuvre en particulier</option>
+        <option value="achat">Acheter une toile</option>
+        <option value="autre" selected>Autre</option>
+      </select></div>
+    <div class="champ"><label for="f-oeuvre">Numéro de l’œuvre (facultatif)</label><input id="f-oeuvre" name="oeuvre" placeholder="Par exemple N°1368"></div>
+    <div class="champ-duo">
+      <div class="champ"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="name" required></div>
+      <div class="champ"><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel"></div>
+    </div>
+    <div class="champ"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+    <div class="champ"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="5" required></textarea></div>
+    <p class="mention-donnees">Vos coordonnées servent seulement à vous répondre. Politique de confidentialité · à compléter.</p>
+    <button type="submit" class="bouton">Envoyer</button>
+    <p data-message-envoi role="status" tabindex="-1" hidden></p>
+  </form>
+</section>
+<section class="ct-place fond-mur" id="sur-place">
+  <div class="conteneur ct-place-grille">
+    <figure class="media ct-place-photo" data-anime="rideau" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/tanneries-800.webp" srcset="/assets/images/tanneries-480.webp 480w, /assets/images/tanneries-800.webp 800w" sizes="(max-width: 760px) 100vw, 40vw" alt="Les bâtiments des anciennes tanneries, rue des Tanneurs à Barjols" width="800" height="600" loading="lazy" decoding="async">
+  </picture>
+</figure>
+    <div>
+      <h2 data-anime="lignes">Sur place</h2>
+      <ul class="ct-place-liste" data-anime="cascade">
+        <li>207 rue des Tanneurs, dans les anciennes tanneries de Barjols (Var).</li>
+        <li>45 min d’Aix-en-Provence, 1 h de Marseille et de Hyères, 1 h 30 de Nice.</li>
+        <li>On y parle français, anglais et italien.</li>
+        <li>Paiement par carte, chèque ou espèces. Animaux acceptés.</li>
+      </ul>
+      <p><a href="/atelier#venir" class="bouton bouton--contour" data-libelle="L’atelier">Accès et trajets</a></p>
+    </div>
+  </div>
+</section>
+<script type="application/json" data-cartels>{"n1388":"N°1388 · papier · 70 × 50 cm · 2024","n1385":"N°1385 · papier · 70 × 50 cm · 2024","n1383":"N°1383 · papier · 70 × 50 cm · 2024","n1382":"N°1382 · papier · 70 × 50 cm · 2024","n1381":"N°1381 · papier · 70 × 50 cm · 2024","n1380":"N°1380 · papier · 70 × 50 cm · 2024","n1370":"N°1370 · papier · 70 × 50 cm · 2024","n1375":"N°1375 · papier · 70 × 50 cm · 2023","n1371":"N°1371 · papier · 70 × 50 cm · 2023","n1369":"N°1369 · toile · 80 × 80 cm · 2023","n1368":"N°1368 · toile · 80 × 80 cm · 2023","n1365":"N°1365 · toile · 80 × 80 cm · 2023","n1206":"N°1206 · toile · 100 × 70 cm · 2018","n1205":"N°1205 · papier · 60 × 40 cm · 2018","n1204":"N°1204 · papier · 60 × 40 cm · 2018","n1203":"N°1203 · papier · 60 × 40 cm · 2018","n1201":"N°1201 · papier · 60 × 40 cm · 2018","n1200":"N°1200 · papier · 60 × 40 cm · 2018","n1199":"N°1199 · papier · 60 × 40 cm · 2018","n1198":"N°1198 · bois · 60 × 40 cm · 2018","n1197":"N°1197 · bois · 60 × 40 cm · 2018","n1196":"N°1196 · bois · 60 × 40 cm · 2018","n1195":"N°1195 · bois · 60 × 40 cm · 2018","n1194":"N°1194 · bois · 60 × 40 cm · 2018","n1193":"N°1193 · papier · 60 × 40 cm · 2018","n1192":"N°1192 · papier · 60 × 40 cm · 2018","n1191":"N°1191 · papier · 60 × 40 cm · 2018","n1190":"N°1190 · papier · 60 × 40 cm · 2018","n1189":"N°1189 · toile · 60 × 40 cm · 2018","n1142":"N°1142 · papier · 60 × 40 cm · 2017","n1135":"N°1135 · papier · 60 × 40 cm · 2017","n1132":"N°1132 · papier · 60 × 40 cm · 2017","n1130":"N°1130 · papier · 60 × 40 cm · 2017","n1128":"N°1128 · toile · 106 × 80 cm · 2017","n1122":"N°1122 · papier · 50 × 40 cm · 2017","n1121":"N°1121 · toile · 60 × 40 cm · 2017","n1120":"N°1120 · toile · 90 × 60 cm · 2017","n1119":"N°1119 · toile · 90 × 60 cm · 2017","n1118":"N°1118 · panneau · 60 × 40 cm · 2017","n1117":"N°1117 · papier · 60 × 40 cm · 2017","n1116":"N°1116 · papier · 60 × 40 cm · 2017","n1115":"N°1115 · panneau · 60 × 40 cm · 2017","n1114":"N°1114 · panneau · 60 × 40 cm · 2017","n1113":"N°1113 · toile · 60 × 40 cm · 2017","n1110":"N°1110 · panneau · 60 × 40 cm · 2017","n1109":"N°1109 · toile · 60 × 40 cm · 2017","n1108":"N°1108 · papier · 60 × 40 cm · 2017","n958":"N°958 · panneau · 60 × 40 cm · 2010","n953":"N°953 · toile · 60 × 60 cm · 2010","n952":"N°952 · toile · 60 × 60 cm · 2010","n909":"N°909 · toile · 81 × 65 cm · 2009","n881":"N°881 · papier sur toile · 70 × 60 cm · 2008","n879":"N°879 · papier sur toile · 70 × 60 cm · 2008","n827":"N°827 · toile · 100 × 100 cm · 2007","n814":"N°814 · bois · 27 × 25 cm · 2007","n780":"N°780 · toile · 81 × 65 cm · 2006","n764":"N°764 · toile · 92 × 73 cm · 2006","n761":"N°761 · toile · 81 × 65 cm · 2006","n754":"N°754 · toile · 92 × 73 cm · 2006","n749":"N°749 · toile · 81 × 65 cm · 2006","n732":"N°732 · toile · 81 × 65 cm · 2005","n719":"N°719 · papier sur toile · 81 × 65 cm · 2005","n711":"N°711 · papier sur toile · 61 × 50 cm · 2005","n703":"N°703 · toile · 81 × 65 cm · 2005","n692":"N°692 · toile · 81 × 65 cm · 2005","n689":"N°689 · toile · 130 × 110 cm · 2005","n672":"N°672 · bois · 81 × 65 cm · 2004","n667":"N°667 · toile · 240 × 145 cm · 2004","n665":"N°665 · toile · 100 × 65 cm · 2004","n657":"N°657 · papier sur toile · 41 × 33 cm · 2004","n656":"N°656 · toile · 92 × 73 cm · 2004","n647":"N°647 · papier sur toile · 41 × 33 cm · 2004","n637":"N°637 · toile · 40 × 30 cm · 2003","n617":"N°617 · papier sur toile · 61 × 50 cm · 2003","n585":"N°585 · toile · 81 × 65 cm · 2003","n579":"N°579 · toile · 41 × 24 cm · 2002","n561":"N°561 · carton · 40 × 30 cm · 2002","d2000-77":"Années 2000 · format non renseigné","d2000-78":"Années 2000 · format non renseigné","d2000-79":"Années 2000 · format non renseigné","n463":"N°463 · bois · 79 × 54 cm · 1997","n424":"N°424 · toile · 86 × 65 cm · 1995","n414":"N°414 · toile · 85 × 70 cm · 1994","n390":"N°390 · toile · 85 × 70 cm · 1992","d1990-84":"Années 1990 · format non renseigné","d1990-85":"Années 1990 · format non renseigné","d1990-86":"Années 1990 · format non renseigné","d1990-87":"Années 1990 · format non renseigné","d1990-88":"Années 1990 · format non renseigné","d1990-89":"Années 1990 · format non renseigné","d1990-90":"Années 1990 · format non renseigné","d1990-91":"Années 1990 · format non renseigné","n258":"N°258 · format non renseigné","d1980-93":"Années 1980 · format non renseigné","d1980-94":"Années 1980 · format non renseigné","d1980-95":"Années 1980 · format non renseigné","d1980-96":"Années 1980 · format non renseigné","d1980-97":"Années 1980 · format non renseigné","d1980-98":"Années 1980 · format non renseigné","d1980-99":"Années 1980 · format non renseigné","d1980-100":"Années 1980 · format non renseigné","d1980-101":"Années 1980 · format non renseigné","d1980-102":"Années 1980 · format non renseigné","d1980-103":"Années 1980 · format non renseigné","d1980-104":"Années 1980 · format non renseigné","d1980-105":"Années 1980 · format non renseigné","d1980-106":"Années 1980 · format non renseigné","d1980-107":"Années 1980 · format non renseigné","d1980-108":"Années 1980 · format non renseigné","d1980-109":"Années 1980 · format non renseigné","d1980-110":"Années 1980 · format non renseigné","d1980-111":"Années 1980 · format non renseigné","d1980-112":"Années 1980 · format non renseigné"}</script>
+</main>
+<footer class="pied" id="pied">
+  <div class="conteneur pied-grille">
+    <div>
+      <p><strong>Galerie Baugier</strong></p>
+      <p>207 rue des Tanneurs, 83670 Barjols<br><a href="tel:+33630181549">06 30 18 15 49</a><br><a href="mailto:baugier@aol.com">baugier@aol.com</a></p>
+    </div>
+    <nav aria-label="Sommaire">
+      <p><strong>Sommaire</strong></p>
+      <ul><li><a href="/" data-libelle="Accueil">Accueil</a></li><li><a href="/oeuvres" data-libelle="Œuvres">Œuvres</a></li><li><a href="/atelier" data-libelle="L’atelier">L’atelier</a></li><li><a href="/parcours" data-libelle="Parcours">Parcours</a></li><li><a href="/contact" data-libelle="Contact" aria-current="page">Contact</a></li></ul>
+    </nav>
+    <div>
+      <p><strong>Sur cette page</strong></p>
+      <ul>
+        <li><a href="#haut" data-sans-transition>Retour en haut</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="conteneur pied-bas"><p>Mentions légales · à compléter<br>Politique de confidentialité · à compléter</p><p>Maquette : formulaires et demandes simulés, rien n’est envoyé.</p><p>© Galerie Baugier</p></div>
+</footer>
+<div data-barre-fixe>
+  <a class="bouton bouton--contour" href="tel:+33630181549">Appeler</a>
+  <a class="bouton" href="/contact" data-libelle="Contact">Venir à l’atelier</a>
+</div>
+</body>
+</html>

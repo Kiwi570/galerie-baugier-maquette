@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr" data-v="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L’atelier-galerie des Tanneurs, à Barjols · Galerie Baugier</title>
+<meta name="description" content="L’atelier construit en 1985 par Marcel Baugier dans une salle des anciennes tanneries de Barjols : 300 m², l’atelier d’un côté, la galerie de l’autre. Accès et ouverture.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://galerie-baugier-maquette.vercel.app/atelier">
+<style>:root{--fond:#f4f2ee;--texte:#1d1c1a;--voile-fond:#23221f;--ouverture-fond:#23221f}:root { --entete-h: 72px; --barres-h: 0px; } html { background: var(--fond); color: var(--texte); scrollbar-gutter: stable; } body { margin: 0; background: var(--fond); } html.js:not(.secours):not([data-arrivee="retour"]) [data-anime] { opacity: 0; } html.js:not(.secours):not([data-arrivee="retour"]) [data-anime].vu { opacity: 1; } [data-voile] { position: fixed; inset: 0; z-index: 900; background: var(--voile-fond); transform: translateY(100%); visibility: hidden; pointer-events: none; } html[data-arrivee="voile"]:not(.voile-leve):not(.secours) [data-voile] { transform: none; visibility: visible; } html.secours [data-voile] { visibility: hidden !important; } .ouverture-panneau { position: fixed; inset: 0; z-index: 850; display: none; place-content: center; justify-items: center; background: var(--ouverture-fond, var(--voile-fond)); color: var(--fond); text-align: center; } html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie) .ouverture-panneau { display: grid; } html.defilement-bloque, html.defilement-bloque body, html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie), html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie) body, html[data-arrivee="voile"]:not(.voile-leve):not(.secours), html[data-arrivee="voile"]:not(.voile-leve):not(.secours) body { overflow: hidden; } html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie) { background-color: var(--ouverture-fond, var(--voile-fond)); } html[data-arrivee="voile"]:not(.voile-leve):not(.secours) { background-color: var(--voile-fond); }</style>
+<script>(function () {
+var d = document.documentElement, ss = null, ls = null;
+try { ss = window.sessionStorage; ls = window.localStorage; } catch (e) {}
+d.classList.add('js');
+var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+var type = nav ? nav.type : 'navigate';
+var depart = null;
+try { depart = JSON.parse(ss.getItem('socle:depart') || 'null'); ss.removeItem('socle:depart'); } catch (e) {}
+if (depart && !(Date.now() - depart.t < 15000)) depart = null;
+var mode = type === 'back_forward' ? 'retour' : type === 'reload' ? 'intro' : depart ? 'voile' : 'intro';
+d.setAttribute('data-arrivee', mode);
+if (mode === 'voile' && depart.couleur) d.style.setProperty('--voile-fond', depart.couleur);
+if (type === 'reload' && 'scrollRestoration' in history) {
+history.scrollRestoration = 'manual';
+}
+try {
+var choisie = ls && ls.getItem('socle:langue');
+var langue = (d.lang || '').slice(0, 2);
+if (choisie && choisie !== langue && type === 'navigate' && !depart) {
+var alt = document.querySelector('link[rel="alternate"][hreflang="' + choisie + '"]');
+if (alt) location.replace(new URL(alt.href).pathname + location.search + location.hash);
+}
+} catch (e) {}
+setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('secours'); }, 2000);
+})();</script>
+<link rel="preload" href="/assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/socle.css?v=1">
+<link rel="stylesheet" href="/assets/css/site.css?v=1">
+<style>@font-face{font-family:'Bodoni Moda';src:local('Arial'),local('Helvetica Neue'),local('Helvetica'),local('DejaVu Sans'),local('Liberation Sans'),local('Noto Sans');unicode-range:U+202F}@font-face{font-family:'DM Sans';src:local('Arial'),local('Helvetica Neue'),local('Helvetica'),local('DejaVu Sans'),local('Liberation Sans'),local('Noto Sans');unicode-range:U+202F}@font-face{font-family:'Bodoni secours';src:local('Arial'),local('Helvetica Neue'),local('Helvetica'),local('DejaVu Sans'),local('Liberation Sans'),local('Noto Sans');unicode-range:U+202F}@font-face{font-family:'DM secours';src:local('Arial'),local('Helvetica Neue'),local('Helvetica'),local('DejaVu Sans'),local('Liberation Sans'),local('Noto Sans');unicode-range:U+202F}</style>
+<link rel="modulepreload" href="/assets/js/site.js?v=1">
+<link rel="modulepreload" href="/assets/js/socle/index.js?v=1">
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/assets/vendor/SplitText.min.js" defer></script>
+<script type="module" src="/assets/js/site.js?v=1"></script>
+<meta name="theme-color" content="#f4f2ee">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Galerie Baugier">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="L’atelier-galerie des Tanneurs, à Barjols · Galerie Baugier">
+<meta property="og:description" content="L’atelier construit en 1985 par Marcel Baugier dans une salle des anciennes tanneries de Barjols : 300 m², l’atelier d’un côté, la galerie de l’autre. Accès et ouverture.">
+<meta property="og:url" content="https://galerie-baugier-maquette.vercel.app/atelier">
+<meta property="og:image" content="https://galerie-baugier-maquette.vercel.app/assets/partage/atelier-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="L’atelier-galerie de Marcel Baugier">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ArtGallery","name":"Galerie Baugier","url":"https://galerie-baugier-maquette.vercel.app/","telephone":"+33630181549","email":"baugier@aol.com","address":{"@type":"PostalAddress","streetAddress":"207 rue des Tanneurs","postalCode":"83670","addressLocality":"Barjols","addressCountry":"FR"},"founder":{"@type":"Person","name":"Marcel Baugier","birthDate":"1946-06-13","birthPlace":"Barjols","jobTitle":"Peintre"},"description":"Atelier-galerie du peintre abstrait Marcel Baugier, construit en 1985 dans une salle des anciennes tanneries de Barjols : 300 m², atelier et exposition."}</script>
+</head>
+<body id="haut">
+<div data-voile data-forme="rideau" aria-hidden="true"><div class="voile-contenu"><img src="/assets/images/logo-clair.svg" alt="" width="56" height="56"><span data-voile-libelle>L’atelier</span></div></div>
+<div class="ouverture-panneau" data-ouverture aria-hidden="true">
+  <img class="ouverture-logo" src="/assets/images/logo-clair.svg" alt="" width="64" height="64" data-ouverture-objet>
+  <p class="ouverture-nom">Galerie Baugier</p>
+  <span class="ouverture-trait"></span>
+  <p class="ouverture-ligne">Atelier-galerie · Barjols</p>
+</div>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header data-entete>
+  <div class="entete-rangee">
+    <a class="entete-logo" href="/" aria-label="Galerie Baugier" data-libelle="Accueil">
+      <img src="/assets/images/logo.svg" alt="" width="36" height="36"><span>Galerie Baugier</span>
+    </a>
+    <nav data-nav aria-label="Navigation principale">
+      <ul><li><a href="/oeuvres" data-libelle="Œuvres">Œuvres</a></li><li><a href="/atelier" data-libelle="L’atelier" aria-current="page">L’atelier</a></li><li><a href="/parcours" data-libelle="Parcours">Parcours</a></li><li><a href="/contact" data-libelle="Contact">Contact</a></li></ul>
+    </nav>
+    <div class="entete-actions">
+      <a class="bouton" href="/contact" data-libelle="Contact">Venir à l’atelier</a>
+      <button type="button" data-menu-bouton aria-controls="menu" aria-expanded="false" data-libelle-ouvrir="Menu" data-libelle-fermer="Fermer"><span data-libelle-bouton>Menu</span></button>
+      <a class="menu-sansjs" href="#menu" data-menu-lien>Menu</a>
+    </div>
+  </div>
+</header>
+<script>/* Avant le premier affichage : rangées de la navigation (même règle que ajusterNav dans assets/js/socle/entete.js)
+   et hauteur réelle de l'en-tête, pour que rien ne saute quand le JavaScript du site prend la main. */
+(function () {
+  var h = document.documentElement, u = document.querySelector('[data-nav] ul'), e = document.querySelector('[data-entete]');
+  if (u) {
+    var deborde = function () { return u.scrollWidth > u.clientWidth + 1; }, c = deborde();
+    if (c && window.matchMedia('(min-width: 900px)').matches) {
+      h.classList.add('nav-deux-rangees'); c = deborde();
+      if (c) { h.classList.add('nav-deux-lignes'); var a = u.querySelector('a'); c = !a || u.getBoundingClientRect().height > a.getBoundingClientRect().height * 2.5; }
+      if (c) h.classList.remove('nav-deux-rangees', 'nav-deux-lignes');
+    }
+    if (c) h.classList.add('nav-compacte');
+  }
+  if (e) h.style.setProperty('--entete-h', Math.round(e.getBoundingClientRect().height) + 'px');
+})();</script>
+<span id="menu-ferme" aria-hidden="true"></span>
+<div id="menu" data-menu role="dialog" aria-modal="true" aria-label="Menu">
+  <p class="menu-sansjs-fermer"><a href="#menu-ferme">Fermer</a></p>
+  <ul><li style="--i:0"><a href="/" class="menu-lien" data-libelle="Accueil">Accueil</a></li><li style="--i:1"><a href="/oeuvres" class="menu-lien" data-libelle="Œuvres">Œuvres</a></li><li style="--i:2"><a href="/atelier" class="menu-lien" data-libelle="L’atelier" aria-current="page">L’atelier</a></li><li style="--i:3"><a href="/parcours" class="menu-lien" data-libelle="Parcours">Parcours</a></li><li style="--i:4"><a href="/contact" class="menu-lien" data-libelle="Contact">Contact</a></li></ul>
+  <p><a class="bouton" href="tel:+33630181549">Appeler 06 30 18 15 49</a></p>
+</div>
+<main id="contenu" tabindex="-1">
+<section class="at-tete" id="debut">
+  <figure class="media at-tete-media" data-prioritaire data-iris-centre data-fx="zoom" style="--cadrage:50% 50%">
+  <picture><source media="(max-width: 760px) and (orientation: portrait)" srcset="/assets/images/atelier-galerie-mobile-640.webp 640w, /assets/images/atelier-galerie-mobile-1080.webp 1080w" sizes="100vw">
+    <img src="/assets/images/atelier-galerie-1280.webp" srcset="/assets/images/atelier-galerie-640.webp 640w, /assets/images/atelier-galerie-1280.webp 1280w, /assets/images/atelier-galerie-1600.webp 1600w" sizes="100vw" alt="L’atelier-galerie de Marcel Baugier : murs blancs, toiles accrochées, terres cuites polychromes, sol de béton gris" width="1280" height="960" fetchpriority="high" loading="eager" decoding="sync">
+  </picture>
+</figure>
+  <div class="at-tete-texte">
+    <div class="conteneur">
+      <p class="at-surtitre">Barjols, 207 rue des Tanneurs</p>
+      <h1 data-anime="gsap" class="at-titre"><span class="at-ligne">L’atelier</span> <span class="at-ligne at-ligne--italique">des Tanneurs</span></h1>
+      <p class="at-tete-actions"><a class="bouton" href="#venir" data-action-principale>Préparer sa visite</a><span class="at-info" data-info-cle>Ouvert toute l’année, tous les jours</span></p>
+    </div>
+  </div>
+</section>
+<section class="at-histoire conteneur" id="histoire">
+  <div class="at-histoire-texte">
+    <h2 data-anime="lignes">Une salle des anciennes tanneries</h2>
+    <p data-anime>Marcel Baugier a construit son atelier en 1985, dans une salle des anciennes tanneries de Barjols, la ville où il est né. Le lieu fait 300 m² : une partie atelier, où il peint, et une partie exposition, où l’on voit les toiles accrochées.</p>
+    <dl class="at-reperes" data-anime="cascade">
+      <div><dt>1985</dt><dd>l’atelier est construit par l’artiste</dd></div>
+      <div><dt>300 m²</dt><dd>d’atelier et de galerie</dd></div>
+      <div><dt>2</dt><dd>parties : l’atelier et l’exposition</dd></div>
+    </dl>
+  </div>
+  <div class="at-histoire-photo">
+    <figure class="media at-tanneries" data-anime="rideau" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/tanneries-800.webp" srcset="/assets/images/tanneries-480.webp 480w, /assets/images/tanneries-800.webp 800w" sizes="(max-width: 760px) 100vw, 40vw" alt="Les bâtiments des anciennes tanneries, rue des Tanneurs à Barjols" width="800" height="600" loading="lazy" decoding="async">
+  </picture>
+</figure>
+    <p class="at-legende">Rue des Tanneurs, à Barjols : l’entrée de l’atelier-galerie.</p>
+  </div>
+</section>
+<section class="at-galerie fond-mur" id="galerie">
+  <div class="conteneur at-galerie-grille">
+    <div class="at-galerie-texte">
+      <h2 data-anime="lignes">Ce que l’on voit à la galerie</h2>
+      <p data-anime>Les toiles au mur, d’autres posées contre les murs, et les terres cuites colorées au milieu de la salle.</p>
+      <ul class="at-techniques" data-anime="cascade">
+        <li>Peinture contemporaine, acrylique sur toile, bois et papier</li><li>Terres cuites polychromes</li><li>Sérigraphies</li><li>Céramiques</li><li>Émaux sur lave</li>
+      </ul>
+      <p class="at-source">D’après l’office de tourisme Provence Verte &amp; Verdon.</p>
+    </div>
+    <figure class="media at-photo at-photo--1" data-fx="parallaxe" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/atelier-salle-1280.webp" srcset="/assets/images/atelier-salle-640.webp 640w, /assets/images/atelier-salle-1280.webp 1280w, /assets/images/atelier-salle-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 35vw" alt="La galerie : toiles encadrées au mur, terres cuites et canapé rayé" width="1280" height="960" loading="lazy" decoding="async">
+  </picture>
+</figure>
+    <figure class="media at-photo at-photo--2" data-fx="parallaxe" data-fx-force="14" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/atelier-verriere-1280.webp" srcset="/assets/images/atelier-verriere-640.webp 640w, /assets/images/atelier-verriere-1280.webp 1280w, /assets/images/atelier-verriere-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 30vw" alt="L’atelier vu depuis la galerie, avec la verrière et les toiles en cours" width="1280" height="960" loading="lazy" decoding="async">
+  </picture>
+</figure>
+  </div>
+  <p class="conteneur at-video"><a href="https://www.instagram.com/p/DAv-hmgxcHW/" target="_blank" rel="noopener">Visiter l’atelier en vidéo, sur Instagram</a></p>
+</section>
+<section class="at-venir conteneur" id="venir">
+  <div class="at-venir-texte">
+    <h2 data-anime="lignes">Venir à l’atelier</h2>
+    <p class="at-adresse">207 rue des Tanneurs, 83670 Barjols</p>
+    <dl class="at-pratique" data-anime="cascade">
+      <div><dt>Ouverture</dt><dd>Toute l’année, tous les jours. Un appel avant de venir est le plus sûr.</dd></div>
+      <div><dt>Langues</dt><dd>Français, anglais, italien.</dd></div>
+      <div><dt>Sur place</dt><dd>Paiement par carte, chèque ou espèces. Animaux acceptés.</dd></div>
+    </dl>
+    <p class="at-venir-actions"><a class="bouton" href="tel:+33630181549">Appeler 06 30 18 15 49</a><a href="/contact" class="bouton bouton--contour" data-libelle="Contact">Écrire à l’atelier</a></p>
+    <p class="at-source">Ouverture, langues et paiement : office de tourisme Provence Verte &amp; Verdon, octobre 2025.</p>
+  </div>
+  <figure class="at-carte" data-visuel>
+    <svg viewBox="0 0 860 480" role="img" aria-labelledby="at-carte-titre" data-fx="trace" data-effet="trajets">
+      <title id="at-carte-titre">Barjols et les temps de trajet depuis Aix-en-Provence, Marseille, Hyères et Nice</title>
+      <path class="at-trajet" d="M400 222 Q 275 174 150 214" data-fx-trait/><path class="at-trajet" d="M400 222 Q 259 182 118 338" data-fx-trait/><path class="at-trajet" d="M400 222 Q 415 182 430 420" data-fx-trait/><path class="at-trajet" d="M400 222 Q 580 110 760 150" data-fx-trait/>
+      <circle class="at-ville" cx="150" cy="214" r="7"/><text class="at-ville-nom" x="150" y="196" text-anchor="middle">Aix-en-Provence</text><circle class="at-ville" cx="118" cy="338" r="7"/><text class="at-ville-nom" x="118" y="366" text-anchor="middle">Marseille</text><circle class="at-ville" cx="430" cy="420" r="7"/><text class="at-ville-nom" x="430" y="448" text-anchor="middle">Hyères</text><circle class="at-ville" cx="760" cy="150" r="7"/><text class="at-ville-nom" x="760" y="132" text-anchor="middle">Nice</text>
+      <circle class="at-barjols-halo" cx="400" cy="222" r="22"/>
+      <circle class="at-barjols" cx="400" cy="222" r="10"/>
+      <text class="at-ville-nom at-ville-nom--barjols" x="422" y="200">Barjols</text>
+    </svg>
+    <ul class="at-durees">
+      <li><strong>45 min</strong> Aix-en-Provence</li><li><strong>1 h</strong> Marseille</li><li><strong>1 h</strong> Hyères</li><li><strong>1 h 30</strong> Nice</li>
+    </ul>
+  </figure>
+</section>
+</main>
+<footer class="pied" id="pied">
+  <div class="conteneur pied-grille">
+    <div>
+      <p><strong>Galerie Baugier</strong></p>
+      <p>207 rue des Tanneurs, 83670 Barjols<br><a href="tel:+33630181549">06 30 18 15 49</a><br><a href="mailto:baugier@aol.com">baugier@aol.com</a></p>
+    </div>
+    <nav aria-label="Sommaire">
+      <p><strong>Sommaire</strong></p>
+      <ul><li><a href="/" data-libelle="Accueil">Accueil</a></li><li><a href="/oeuvres" data-libelle="Œuvres">Œuvres</a></li><li><a href="/atelier" data-libelle="L’atelier" aria-current="page">L’atelier</a></li><li><a href="/parcours" data-libelle="Parcours">Parcours</a></li><li><a href="/contact" data-libelle="Contact">Contact</a></li></ul>
+    </nav>
+    <div>
+      <p><strong>Sur cette page</strong></p>
+      <ul>
+        <li><a href="#haut" data-sans-transition>Retour en haut</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="conteneur pied-bas"><p>Mentions légales · à compléter<br>Politique de confidentialité · à compléter</p><p>Maquette : formulaires et demandes simulés, rien n’est envoyé.</p><p>© Galerie Baugier</p></div>
+</footer>
+<div data-barre-fixe>
+  <a class="bouton bouton--contour" href="tel:+33630181549">Appeler</a>
+  <a class="bouton" href="/contact" data-libelle="Contact">Venir à l’atelier</a>
+</div>
+</body>
+</html>

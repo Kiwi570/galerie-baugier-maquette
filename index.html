@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="fr" data-v="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marcel Baugier, peintre abstrait · Galerie Baugier à Barjols</title>
+<meta name="description" content="Les peintures abstraites de Marcel Baugier, des recherches gestuelles des années 1980 aux constructions de 2024, et son atelier-galerie de 300 m² dans les anciennes tanneries de Barjols.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://galerie-baugier-maquette.vercel.app/">
+<style>:root{--fond:#f4f2ee;--texte:#1d1c1a;--voile-fond:#23221f;--ouverture-fond:#23221f}:root { --entete-h: 72px; --barres-h: 0px; } html { background: var(--fond); color: var(--texte); scrollbar-gutter: stable; } body { margin: 0; background: var(--fond); } html.js:not(.secours):not([data-arrivee="retour"]) [data-anime] { opacity: 0; } html.js:not(.secours):not([data-arrivee="retour"]) [data-anime].vu { opacity: 1; } [data-voile] { position: fixed; inset: 0; z-index: 900; background: var(--voile-fond); transform: translateY(100%); visibility: hidden; pointer-events: none; } html[data-arrivee="voile"]:not(.voile-leve):not(.secours) [data-voile] { transform: none; visibility: visible; } html.secours [data-voile] { visibility: hidden !important; } .ouverture-panneau { position: fixed; inset: 0; z-index: 850; display: none; place-content: center; justify-items: center; background: var(--ouverture-fond, var(--voile-fond)); color: var(--fond); text-align: center; } html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie) .ouverture-panneau { display: grid; } html.defilement-bloque, html.defilement-bloque body, html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie), html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie) body, html[data-arrivee="voile"]:not(.voile-leve):not(.secours), html[data-arrivee="voile"]:not(.voile-leve):not(.secours) body { overflow: hidden; } html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie) { background-color: var(--ouverture-fond, var(--voile-fond)); } html[data-arrivee="voile"]:not(.voile-leve):not(.secours) { background-color: var(--voile-fond); }</style>
+<script>(function () {
+var d = document.documentElement, ss = null, ls = null;
+try { ss = window.sessionStorage; ls = window.localStorage; } catch (e) {}
+d.classList.add('js');
+var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+var type = nav ? nav.type : 'navigate';
+var depart = null;
+try { depart = JSON.parse(ss.getItem('socle:depart') || 'null'); ss.removeItem('socle:depart'); } catch (e) {}
+if (depart && !(Date.now() - depart.t < 15000)) depart = null;
+var mode = type === 'back_forward' ? 'retour' : type === 'reload' ? 'intro' : depart ? 'voile' : 'intro';
+d.setAttribute('data-arrivee', mode);
+if (mode === 'voile' && depart.couleur) d.style.setProperty('--voile-fond', depart.couleur);
+if (type === 'reload' && 'scrollRestoration' in history) {
+history.scrollRestoration = 'manual';
+}
+try {
+var choisie = ls && ls.getItem('socle:langue');
+var langue = (d.lang || '').slice(0, 2);
+if (choisie && choisie !== langue && type === 'navigate' && !depart) {
+var alt = document.querySelector('link[rel="alternate"][hreflang="' + choisie + '"]');
+if (alt) location.replace(new URL(alt.href).pathname + location.search + location.hash);
+}
+} catch (e) {}
+setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('secours'); }, 2000);
+})();</script>
+<link rel="preload" href="/assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/socle.css?v=1">
+<link rel="stylesheet" href="/assets/css/site.css?v=1">
+<style>@font-face{font-family:'Bodoni Moda';src:local('Arial'),local('Helvetica Neue'),local('Helvetica'),local('DejaVu Sans'),local('Liberation Sans'),local('Noto Sans');unicode-range:U+202F}@font-face{font-family:'DM Sans';src:local('Arial'),local('Helvetica Neue'),local('Helvetica'),local('DejaVu Sans'),local('Liberation Sans'),local('Noto Sans');unicode-range:U+202F}@font-face{font-family:'Bodoni secours';src:local('Arial'),local('Helvetica Neue'),local('Helvetica'),local('DejaVu Sans'),local('Liberation Sans'),local('Noto Sans');unicode-range:U+202F}@font-face{font-family:'DM secours';src:local('Arial'),local('Helvetica Neue'),local('Helvetica'),local('DejaVu Sans'),local('Liberation Sans'),local('Noto Sans');unicode-range:U+202F}</style>
+<link rel="modulepreload" href="/assets/js/site.js?v=1">
+<link rel="modulepreload" href="/assets/js/socle/index.js?v=1">
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/assets/vendor/SplitText.min.js" defer></script>
+<script type="module" src="/assets/js/site.js?v=1"></script>
+<meta name="theme-color" content="#f4f2ee">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Galerie Baugier">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Marcel Baugier, peintre abstrait · Galerie Baugier à Barjols">
+<meta property="og:description" content="Les peintures abstraites de Marcel Baugier, des recherches gestuelles des années 1980 aux constructions de 2024, et son atelier-galerie de 300 m² dans les anciennes tanneries de Barjols.">
+<meta property="og:url" content="https://galerie-baugier-maquette.vercel.app/">
+<meta property="og:image" content="https://galerie-baugier-maquette.vercel.app/assets/partage/accueil-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Galerie Baugier : une toile de Marcel Baugier sur un mur blanc">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ArtGallery","name":"Galerie Baugier","url":"https://galerie-baugier-maquette.vercel.app/","telephone":"+33630181549","email":"baugier@aol.com","address":{"@type":"PostalAddress","streetAddress":"207 rue des Tanneurs","postalCode":"83670","addressLocality":"Barjols","addressCountry":"FR"},"founder":{"@type":"Person","name":"Marcel Baugier","birthDate":"1946-06-13","birthPlace":"Barjols","jobTitle":"Peintre"},"description":"Atelier-galerie du peintre abstrait Marcel Baugier, construit en 1985 dans une salle des anciennes tanneries de Barjols : 300 m², atelier et exposition."}</script>
+</head>
+<body id="haut">
+<div data-voile data-forme="rideau" aria-hidden="true"><div class="voile-contenu"><img src="/assets/images/logo-clair.svg" alt="" width="56" height="56"><span data-voile-libelle>Accueil</span></div></div>
+<div class="ouverture-panneau" data-ouverture aria-hidden="true">
+  <img class="ouverture-logo" src="/assets/images/logo-clair.svg" alt="" width="64" height="64" data-ouverture-objet>
+  <p class="ouverture-nom">Galerie Baugier</p>
+  <span class="ouverture-trait"></span>
+  <p class="ouverture-ligne">Atelier-galerie · Barjols</p>
+</div>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header data-entete>
+  <div class="entete-rangee">
+    <a class="entete-logo" href="/" aria-label="Galerie Baugier" data-libelle="Accueil" aria-current="page">
+      <img src="/assets/images/logo.svg" alt="" width="36" height="36"><span>Galerie Baugier</span>
+    </a>
+    <nav data-nav aria-label="Navigation principale">
+      <ul><li><a href="/oeuvres" data-libelle="Œuvres">Œuvres</a></li><li><a href="/atelier" data-libelle="L’atelier">L’atelier</a></li><li><a href="/parcours" data-libelle="Parcours">Parcours</a></li><li><a href="/contact" data-libelle="Contact">Contact</a></li></ul>
+    </nav>
+    <div class="entete-actions">
+      <a class="bouton" href="/contact" data-libelle="Contact">Venir à l’atelier</a>
+      <button type="button" data-menu-bouton aria-controls="menu" aria-expanded="false" data-libelle-ouvrir="Menu" data-libelle-fermer="Fermer"><span data-libelle-bouton>Menu</span></button>
+      <a class="menu-sansjs" href="#menu" data-menu-lien>Menu</a>
+    </div>
+  </div>
+</header>
+<script>/* Avant le premier affichage : rangées de la navigation (même règle que ajusterNav dans assets/js/socle/entete.js)
+   et hauteur réelle de l'en-tête, pour que rien ne saute quand le JavaScript du site prend la main. */
+(function () {
+  var h = document.documentElement, u = document.querySelector('[data-nav] ul'), e = document.querySelector('[data-entete]');
+  if (u) {
+    var deborde = function () { return u.scrollWidth > u.clientWidth + 1; }, c = deborde();
+    if (c && window.matchMedia('(min-width: 900px)').matches) {
+      h.classList.add('nav-deux-rangees'); c = deborde();
+      if (c) { h.classList.add('nav-deux-lignes'); var a = u.querySelector('a'); c = !a || u.getBoundingClientRect().height > a.getBoundingClientRect().height * 2.5; }
+      if (c) h.classList.remove('nav-deux-rangees', 'nav-deux-lignes');
+    }
+    if (c) h.classList.add('nav-compacte');
+  }
+  if (e) h.style.setProperty('--entete-h', Math.round(e.getBoundingClientRect().height) + 'px');
+})();</script>
+<span id="menu-ferme" aria-hidden="true"></span>
+<div id="menu" data-menu role="dialog" aria-modal="true" aria-label="Menu">
+  <p class="menu-sansjs-fermer"><a href="#menu-ferme">Fermer</a></p>
+  <ul><li style="--i:0"><a href="/" class="menu-lien" data-libelle="Accueil" aria-current="page">Accueil</a></li><li style="--i:1"><a href="/oeuvres" class="menu-lien" data-libelle="Œuvres">Œuvres</a></li><li style="--i:2"><a href="/atelier" class="menu-lien" data-libelle="L’atelier">L’atelier</a></li><li style="--i:3"><a href="/parcours" class="menu-lien" data-libelle="Parcours">Parcours</a></li><li style="--i:4"><a href="/contact" class="menu-lien" data-libelle="Contact">Contact</a></li></ul>
+  <p><a class="bouton" href="tel:+33630181549">Appeler 06 30 18 15 49</a></p>
+</div>
+<main id="contenu" tabindex="-1">
+<section class="hero ecran" id="debut">
+  <div class="hero-mur" aria-hidden="true"><span class="hero-lumiere" data-effet="lumiere-verriere"></span></div>
+  <div class="hero-texte">
+    <h1 class="hero-titre" data-anime="gsap"><span class="hero-ligne">Marcel</span> <span class="hero-ligne hero-ligne--italique">Baugier</span><span class="hero-sous">peintre</span></h1>
+    <p class="hero-intro masque-ecran-bas">Peinture abstraite, de la gestuelle des années 1980 aux constructions de 2024. Un atelier-galerie de 300 m² dans les anciennes tanneries de Barjols.</p>
+    <p class="hero-actions">
+      <a href="/oeuvres" class="bouton" data-libelle="Œuvres" data-action-principale data-survol="magnetique">Voir les œuvres</a>
+      <span class="hero-info" data-info-cle>Atelier ouvert toute l’année · Barjols (Var)</span>
+    </p>
+  </div>
+  <div class="hero-toile">
+    <figure class="media hero-media" data-prioritaire data-iris-centre style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/oeuvres/n1388-1600.webp" srcset="/assets/images/oeuvres/n1388-480.webp 480w, /assets/images/oeuvres/n1388-960.webp 960w, /assets/images/oeuvres/n1388-1600.webp 1600w" sizes="(max-width: 760px) 60vw, 30vw" alt="N°1388, Marcel Baugier, 2024 : construction géométrique de bandes grises, aplats bleus, rouges et jaunes" width="1600" height="2408" fetchpriority="high" loading="eager" decoding="sync">
+  </picture>
+</figure>
+    <p class="hero-cartel"><span>N°1388 · papier · 70 × 50 cm · 2024</span><span class="hero-cartel-sous">La dernière toile numérotée</span></p>
+  </div>
+</section>
+<section class="toiles" id="toiles" data-moment data-scene data-entete-cache aria-labelledby="toiles-titre">
+  <div class="toiles-cadre" data-collant>
+    <div class="toiles-rail" aria-hidden="true">
+      <span class="toiles-tringle"></span>
+      <span class="toiles-regle"><span class="toiles-regle-trait"></span><span>1 m</span></span>
+      <span class="toiles-place" style="--l:80;--h:80"></span><span class="toiles-place" style="--l:70;--h:85"></span><span class="toiles-place" style="--l:240;--h:145"></span><span class="toiles-place" style="--l:106;--h:80"></span><span class="toiles-place" style="--l:50;--h:70"></span>
+    </div>
+    <div class="toiles-texte">
+      <div class="toiles-etape toiles-etape--intro" data-etape="0">
+        <p class="toiles-surtitre">Ce que l’on ne voit jamais</p>
+        <h2 id="toiles-titre">Les toiles contre le mur</h2>
+        <p class="toiles-intro">Dans un atelier, les toiles se rangent dos au mur. Les voici qui se retournent, une par période, et s’accrochent à l’échelle.</p>
+      </div>
+      <div class="toiles-etape" data-etape="1">
+        <p class="toiles-periode">Années 1980</p>
+        <p class="toiles-phrase">Les premières œuvres abstraites, avec différentes recherches.</p>
+        <p class="toiles-cartel">Sans numéro · format non renseigné</p>
+      </div><div class="toiles-etape" data-etape="2">
+        <p class="toiles-periode">Années 1990</p>
+        <p class="toiles-phrase">Baugier s’engage progressivement vers une construction rigoureuse.</p>
+        <p class="toiles-cartel">N°390 · toile · 85 × 70 cm · 1992</p>
+      </div><div class="toiles-etape" data-etape="3">
+        <p class="toiles-periode">Années 2000</p>
+        <p class="toiles-phrase">Années d’expérimentation : Baugier combine les formes et les couleurs.</p>
+        <p class="toiles-cartel">N°667 · toile · 240 × 145 cm · 2004</p>
+      </div><div class="toiles-etape" data-etape="4">
+        <p class="toiles-periode">2017</p>
+        <p class="toiles-phrase">Faisant suite à ses différentes recherches, le travail vient à maturité.</p>
+        <p class="toiles-cartel">N°1128 · toile · 106 × 80 cm · 2017</p>
+      </div><div class="toiles-etape" data-etape="5">
+        <p class="toiles-periode">2024</p>
+        <p class="toiles-phrase">La dernière toile numérotée. Le travail continue, à l’atelier des Tanneurs.</p>
+        <p class="toiles-cartel">N°1388 · papier · 70 × 50 cm · 2024</p>
+      </div>
+      <div class="toiles-etape toiles-etape--fin" data-etape="6">
+        <p class="toiles-phrase">Cinq toiles, quarante ans de peinture. Le catalogue en est au N°1388.</p>
+        <p class="toiles-source">Les phrases de chaque période sont celles du site de l’artiste.</p>
+        <p><a href="/oeuvres" class="bouton" data-libelle="Œuvres">Voir les 113 œuvres</a></p>
+      </div>
+    </div>
+    <div class="toiles-scene" aria-hidden="true"></div>
+    <div class="toiles-sol" aria-hidden="true"><span class="toiles-pile"></span></div>
+    <ul class="toiles-liste" data-effet="toiles-retournees">
+      <li class="toile" style="--l:80;--h:80;--i:0" data-toile="0">
+        <div class="toile-pivot">
+          <figure class="media toile-face" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/oeuvres/d1980-97-1600.webp" srcset="/assets/images/oeuvres/d1980-97-480.webp 480w, /assets/images/oeuvres/d1980-97-960.webp 960w, /assets/images/oeuvres/d1980-97-1600.webp 1600w" sizes="(max-width: 760px) 80vw, 40vw" alt="Marcel Baugier, œuvre des années 1980" width="1600" height="1600" loading="lazy" decoding="async">
+  </picture>
+</figure>
+          <div class="toile-dos" data-face="dos" aria-hidden="true"><span class="toile-etiquette" data-audit-ignorer>Atelier Baugier<br>Sans numéro</span></div>
+        </div>
+      </li><li class="toile" style="--l:70;--h:85;--i:1" data-toile="1">
+        <div class="toile-pivot">
+          <figure class="media toile-face" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/oeuvres/n390-1600.webp" srcset="/assets/images/oeuvres/n390-480.webp 480w, /assets/images/oeuvres/n390-960.webp 960w, /assets/images/oeuvres/n390-1600.webp 1600w" sizes="(max-width: 760px) 80vw, 40vw" alt="Marcel Baugier, N°390, toile, 85 × 70 cm, 1992" width="1600" height="1942" loading="lazy" decoding="async">
+  </picture>
+</figure>
+          <div class="toile-dos" data-face="dos" aria-hidden="true"><span class="toile-etiquette" data-audit-ignorer>Atelier Baugier<br>N°390</span></div>
+        </div>
+      </li><li class="toile" style="--l:240;--h:145;--i:2" data-toile="2">
+        <div class="toile-pivot">
+          <figure class="media toile-face" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/oeuvres/n667-1600.webp" srcset="/assets/images/oeuvres/n667-480.webp 480w, /assets/images/oeuvres/n667-960.webp 960w, /assets/images/oeuvres/n667-1600.webp 1600w" sizes="(max-width: 760px) 80vw, 40vw" alt="Marcel Baugier, N°667, toile, 240 × 145 cm, 2004" width="1600" height="974" loading="lazy" decoding="async">
+  </picture>
+</figure>
+          <div class="toile-dos" data-face="dos" aria-hidden="true"><span class="toile-etiquette" data-audit-ignorer>Atelier Baugier<br>N°667</span></div>
+        </div>
+      </li><li class="toile" style="--l:106;--h:80;--i:3" data-toile="3">
+        <div class="toile-pivot">
+          <figure class="media toile-face" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/oeuvres/n1128-1600.webp" srcset="/assets/images/oeuvres/n1128-480.webp 480w, /assets/images/oeuvres/n1128-960.webp 960w, /assets/images/oeuvres/n1128-1600.webp 1600w" sizes="(max-width: 760px) 80vw, 40vw" alt="Marcel Baugier, N°1128, toile, 106 × 80 cm, 2017" width="1600" height="1194" loading="lazy" decoding="async">
+  </picture>
+</figure>
+          <div class="toile-dos" data-face="dos" aria-hidden="true"><span class="toile-etiquette" data-audit-ignorer>Atelier Baugier<br>N°1128</span></div>
+        </div>
+      </li><li class="toile" style="--l:50;--h:70;--i:4" data-toile="4">
+        <div class="toile-pivot">
+          <figure class="media toile-face" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/oeuvres/n1388-1600.webp" srcset="/assets/images/oeuvres/n1388-480.webp 480w, /assets/images/oeuvres/n1388-960.webp 960w, /assets/images/oeuvres/n1388-1600.webp 1600w" sizes="(max-width: 760px) 80vw, 40vw" alt="Marcel Baugier, N°1388, papier, 70 × 50 cm, 2024" width="1600" height="2408" loading="lazy" decoding="async">
+  </picture>
+</figure>
+          <div class="toile-dos" data-face="dos" aria-hidden="true"><span class="toile-etiquette" data-audit-ignorer>Atelier Baugier<br>N°1388</span></div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+<section class="vautrin conteneur" id="vautrin">
+  <blockquote class="vautrin-bloc">
+    <p class="vautrin-citation" data-anime="lignes">«&nbsp;Il est un peu le Matisse de l’abstraction.&nbsp;»</p>
+    <p class="vautrin-texte" data-anime="mots">Marcel Baugier peint avec des couleurs charnelles ; il mélange la terre de Provence aux exigences de la construction, il est architecte de sa pensée et chromatiquement affectif.</p>
+    <footer class="vautrin-auteur"><span class="vautrin-trait" data-effet="trait-vautrin"></span><span><cite>Jean Vautrin</cite>, écrivain, prix Goncourt, ami du peintre</span></footer>
+  </blockquote>
+  <p class="vautrin-lien"><a href="/parcours#critiques" data-libelle="Parcours">Lire les textes critiques</a></p>
+</section>
+<section class="recentes fond-mur" id="recentes">
+  <div class="conteneur recentes-tete">
+    <h2 data-anime="lignes">Les toiles de 2023 et 2024</h2>
+    <p data-anime>Bandes grises, aplats purs, arcs et trames : les dernières constructions, sur toile 80 × 80 et sur papier 70 × 50.</p>
+  </div>
+  <ul class="conteneur recentes-mur">
+    <li class="recentes-toile" data-effet="accrochage" style="--i:0">
+      <a href="/oeuvres#n1388" data-libelle="Œuvres">
+        <figure class="media recentes-media" style="--cadrage:50% 50%;aspect-ratio:1329 / 2000">
+  <picture>
+    <img src="/assets/images/oeuvres/n1388-1600.webp" srcset="/assets/images/oeuvres/n1388-480.webp 480w, /assets/images/oeuvres/n1388-960.webp 960w, /assets/images/oeuvres/n1388-1600.webp 1600w" sizes="(max-width: 760px) 45vw, 22vw" alt="Marcel Baugier, N°1388, papier, 70 × 50 cm, 2024" width="1600" height="2408" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="recentes-cartel">N°1388 · papier · 70 × 50 cm · 2024</span>
+      </a>
+    </li><li class="recentes-toile" data-effet="accrochage" style="--i:1">
+      <a href="/oeuvres#n1385" data-libelle="Œuvres">
+        <figure class="media recentes-media" style="--cadrage:50% 50%;aspect-ratio:1320 / 2000">
+  <picture>
+    <img src="/assets/images/oeuvres/n1385-1600.webp" srcset="/assets/images/oeuvres/n1385-480.webp 480w, /assets/images/oeuvres/n1385-960.webp 960w, /assets/images/oeuvres/n1385-1600.webp 1600w" sizes="(max-width: 760px) 45vw, 22vw" alt="Marcel Baugier, N°1385, papier, 70 × 50 cm, 2024" width="1600" height="2424" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="recentes-cartel">N°1385 · papier · 70 × 50 cm · 2024</span>
+      </a>
+    </li><li class="recentes-toile" data-effet="accrochage" style="--i:2">
+      <a href="/oeuvres#n1383" data-libelle="Œuvres">
+        <figure class="media recentes-media" style="--cadrage:50% 50%;aspect-ratio:1317 / 2000">
+  <picture>
+    <img src="/assets/images/oeuvres/n1383-1600.webp" srcset="/assets/images/oeuvres/n1383-480.webp 480w, /assets/images/oeuvres/n1383-960.webp 960w, /assets/images/oeuvres/n1383-1600.webp 1600w" sizes="(max-width: 760px) 45vw, 22vw" alt="Marcel Baugier, N°1383, papier, 70 × 50 cm, 2024" width="1600" height="2430" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="recentes-cartel">N°1383 · papier · 70 × 50 cm · 2024</span>
+      </a>
+    </li><li class="recentes-toile" data-effet="accrochage" style="--i:3">
+      <a href="/oeuvres#n1382" data-libelle="Œuvres">
+        <figure class="media recentes-media" style="--cadrage:50% 50%;aspect-ratio:1340 / 2000">
+  <picture>
+    <img src="/assets/images/oeuvres/n1382-1600.webp" srcset="/assets/images/oeuvres/n1382-480.webp 480w, /assets/images/oeuvres/n1382-960.webp 960w, /assets/images/oeuvres/n1382-1600.webp 1600w" sizes="(max-width: 760px) 45vw, 22vw" alt="Marcel Baugier, N°1382, papier, 70 × 50 cm, 2024" width="1600" height="2388" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="recentes-cartel">N°1382 · papier · 70 × 50 cm · 2024</span>
+      </a>
+    </li><li class="recentes-toile" data-effet="accrochage" style="--i:4">
+      <a href="/oeuvres#n1381" data-libelle="Œuvres">
+        <figure class="media recentes-media" style="--cadrage:50% 50%;aspect-ratio:1332 / 2000">
+  <picture>
+    <img src="/assets/images/oeuvres/n1381-1600.webp" srcset="/assets/images/oeuvres/n1381-480.webp 480w, /assets/images/oeuvres/n1381-960.webp 960w, /assets/images/oeuvres/n1381-1600.webp 1600w" sizes="(max-width: 760px) 45vw, 22vw" alt="Marcel Baugier, N°1381, papier, 70 × 50 cm, 2024" width="1600" height="2402" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="recentes-cartel">N°1381 · papier · 70 × 50 cm · 2024</span>
+      </a>
+    </li><li class="recentes-toile" data-effet="accrochage" style="--i:5">
+      <a href="/oeuvres#n1380" data-libelle="Œuvres">
+        <figure class="media recentes-media" style="--cadrage:50% 50%;aspect-ratio:1329 / 2000">
+  <picture>
+    <img src="/assets/images/oeuvres/n1380-1600.webp" srcset="/assets/images/oeuvres/n1380-480.webp 480w, /assets/images/oeuvres/n1380-960.webp 960w, /assets/images/oeuvres/n1380-1600.webp 1600w" sizes="(max-width: 760px) 45vw, 22vw" alt="Marcel Baugier, N°1380, papier, 70 × 50 cm, 2024" width="1600" height="2408" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="recentes-cartel">N°1380 · papier · 70 × 50 cm · 2024</span>
+      </a>
+    </li><li class="recentes-toile" data-effet="accrochage" style="--i:6">
+      <a href="/oeuvres#n1370" data-libelle="Œuvres">
+        <figure class="media recentes-media" style="--cadrage:50% 50%;aspect-ratio:1311 / 2000">
+  <picture>
+    <img src="/assets/images/oeuvres/n1370-1600.webp" srcset="/assets/images/oeuvres/n1370-480.webp 480w, /assets/images/oeuvres/n1370-960.webp 960w, /assets/images/oeuvres/n1370-1600.webp 1600w" sizes="(max-width: 760px) 45vw, 22vw" alt="Marcel Baugier, N°1370, papier, 70 × 50 cm, 2024" width="1600" height="2441" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="recentes-cartel">N°1370 · papier · 70 × 50 cm · 2024</span>
+      </a>
+    </li><li class="recentes-toile" data-effet="accrochage" style="--i:7">
+      <a href="/oeuvres#n1375" data-libelle="Œuvres">
+        <figure class="media recentes-media" style="--cadrage:50% 50%;aspect-ratio:1328 / 2000">
+  <picture>
+    <img src="/assets/images/oeuvres/n1375-1600.webp" srcset="/assets/images/oeuvres/n1375-480.webp 480w, /assets/images/oeuvres/n1375-960.webp 960w, /assets/images/oeuvres/n1375-1600.webp 1600w" sizes="(max-width: 760px) 45vw, 22vw" alt="Marcel Baugier, N°1375, papier, 70 × 50 cm, 2023" width="1600" height="2410" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="recentes-cartel">N°1375 · papier · 70 × 50 cm · 2023</span>
+      </a>
+    </li>
+  </ul>
+  <p class="conteneur recentes-lien"><a href="/oeuvres" class="bouton bouton--contour" data-libelle="Œuvres">Toutes les œuvres</a></p>
+</section>
+<section class="atelier-bloc conteneur" id="atelier">
+  <figure class="media atelier-bloc-media" data-fx="parallaxe" style="--cadrage:50% 50%">
+  <picture><source media="(max-width: 760px) and (orientation: portrait)" srcset="/assets/images/atelier-galerie-mobile-640.webp 640w, /assets/images/atelier-galerie-mobile-1080.webp 1080w" sizes="(max-width: 760px) 100vw, 55vw">
+    <img src="/assets/images/atelier-galerie-1280.webp" srcset="/assets/images/atelier-galerie-640.webp 640w, /assets/images/atelier-galerie-1280.webp 1280w, /assets/images/atelier-galerie-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 55vw" alt="L’atelier-galerie de Marcel Baugier" width="1280" height="960" loading="lazy" decoding="async">
+  </picture>
+</figure>
+  <div class="atelier-bloc-texte">
+    <h2 data-anime="lignes">L’atelier des Tanneurs</h2>
+    <p data-anime>Construit en 1985 par l’artiste dans une salle des anciennes tanneries de Barjols : l’atelier d’un côté, la galerie de l’autre, avec les toiles, les terres cuites polychromes et les sérigraphies.</p>
+    <dl class="atelier-chiffres">
+      <div><dt class="atelier-annee" data-effet="annee-1985"><span>1985</span></dt><dd>construit par l’artiste</dd></div>
+      <div><dt><span data-compteur="300">300</span></dt><dd>m² d’atelier et de galerie</dd></div>
+    </dl>
+    <p><a href="/atelier" class="bouton" data-libelle="L’atelier">Visiter l’atelier</a></p>
+  </div>
+  <figure class="media atelier-bloc-portrait" data-anime="rideau" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/baugier-a-sa-table-1500.webp" srcset="/assets/images/baugier-a-sa-table-480.webp 480w, /assets/images/baugier-a-sa-table-960.webp 960w, /assets/images/baugier-a-sa-table-1500.webp 1500w" sizes="(max-width: 760px) 50vw, 18vw" alt="Marcel Baugier à sa table de travail, dans l’atelier" width="1500" height="2000" loading="lazy" decoding="async">
+  </picture>
+</figure>
+</section>
+<section class="louvre conteneur" id="parcours">
+  <h2 data-anime="lignes">Du Louvre à Barjols</h2>
+  <ol class="louvre-reperes" data-anime="cascade">
+    <li><span class="louvre-date">1967-1970</span><p>Études d’arts plastiques à Paris. Il travaille au Louvre sur Delacroix, Poussin, Chardin et Rembrandt.</p></li><li><span class="louvre-date">1971</span><p>Professeur d’arts plastiques, en Provence. Premiers séjours réguliers en Italie.</p></li><li><span class="louvre-date">1980-1990</span><p>Période abstraite, recherches sur l’espace et la couleur. Il quitte l’huile pour l’acrylique.</p></li>
+  </ol>
+  <div class="louvre-villes">
+    <p class="louvre-villes-titre">Exposé à</p>
+    <ul class="villes" data-effet="villes-allumees">
+      <li>Paris</li><li>Florence</li><li>Riyad</li><li>Sion</li><li>Gand</li><li>Aix-la-Chapelle</li><li>Garessio</li><li>Monaco</li><li>Menton</li><li>Nice</li><li>Cannes</li><li>Marseille</li><li>Avignon</li><li>Aix-en-Provence</li><li>Toulon</li><li>Hyères</li><li>Draguignan</li><li>Forcalquier</li><li>Gueugnon</li>
+    </ul>
+  </div>
+  <p><a href="/parcours" class="bouton bouton--contour" data-libelle="Parcours">Tout le parcours</a></p>
+</section>
+<section class="fin fond-beton" id="venir">
+  <div class="conteneur fin-grille">
+    <h2 data-anime="lignes">Voir les toiles en vrai</h2>
+    <div>
+      <p data-anime>L’atelier-galerie est ouvert toute l’année, tous les jours, selon l’office de tourisme Provence Verte &amp; Verdon. Un appel avant de venir est le plus sûr.</p>
+      <p class="fin-actions">
+        <a class="bouton" href="tel:+33630181549" data-survol="magnetique">Appeler le 06 30 18 15 49</a>
+        <a href="/contact" class="bouton bouton--contour" data-libelle="Contact">Préparer sa visite</a>
+      </p>
+      <p class="fin-adresse">207 rue des Tanneurs, 83670 Barjols</p>
+      <p class="fin-enligne">Les œuvres sont aussi en vente sur Rise Art et Singulart. Prix sur demande. <a href="https://www.riseart.com/artist/130756/marcel-baugier" target="_blank" rel="noopener">Rise Art</a> · <a href="https://www.singulart.com/fr/search?q=baugier" target="_blank" rel="noopener">Singulart</a></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="pied" id="pied">
+  <div class="conteneur pied-grille">
+    <div>
+      <p><strong>Galerie Baugier</strong></p>
+      <p>207 rue des Tanneurs, 83670 Barjols<br><a href="tel:+33630181549">06 30 18 15 49</a><br><a href="mailto:baugier@aol.com">baugier@aol.com</a></p>
+    </div>
+    <nav aria-label="Sommaire">
+      <p><strong>Sommaire</strong></p>
+      <ul><li><a href="/" data-libelle="Accueil" aria-current="page">Accueil</a></li><li><a href="/oeuvres" data-libelle="Œuvres">Œuvres</a></li><li><a href="/atelier" data-libelle="L’atelier">L’atelier</a></li><li><a href="/parcours" data-libelle="Parcours">Parcours</a></li><li><a href="/contact" data-libelle="Contact">Contact</a></li></ul>
+    </nav>
+    <div>
+      <p><strong>Sur cette page</strong></p>
+      <ul>
+        <li><a href="#haut" data-sans-transition>Retour en haut</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="conteneur pied-bas"><p>Mentions légales · à compléter<br>Politique de confidentialité · à compléter</p><p>Maquette : formulaires et demandes simulés, rien n’est envoyé.</p><p>© Galerie Baugier</p></div>
+</footer>
+<div data-barre-fixe>
+  <a class="bouton bouton--contour" href="tel:+33630181549">Appeler</a>
+  <a class="bouton" href="/contact" data-libelle="Contact">Venir à l’atelier</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+ "id": "20261217-154338-standard-partiel",
+ "date": "2026-12-17T14:43:38.494Z",
+ "date_locale": "2026-12-17T15:43:38+01:00",
+ "niveau": "standard",
+ "pages": "toutes",
+ "etapes": [
+  "fichiers"
+ ],
+ "version": "1",
+ "echecs": 0,
+ "aRegarder": 2,
+ "nonLances": 0,
+ "manquants": 0,
+ "statut": "complet"
+}
