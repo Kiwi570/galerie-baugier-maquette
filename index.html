@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-v="1">
+<html lang="fr" data-v="2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -35,15 +35,15 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
 })();</script>
 <link rel="preload" href="/assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/socle.css?v=1">
-<link rel="stylesheet" href="/assets/css/site.css?v=1">
+<link rel="stylesheet" href="/assets/css/socle.css?v=2">
+<link rel="stylesheet" href="/assets/css/site.css?v=2">
 <style>@font-face{font-family:'Bodoni Moda';src:local('Arial'),local('Helvetica Neue'),local('Helvetica'),local('DejaVu Sans'),local('Liberation Sans'),local('Noto Sans');unicode-range:U+202F}@font-face{font-family:'DM Sans';src:local('Arial'),local('Helvetica Neue'),local('Helvetica'),local('DejaVu Sans'),local('Liberation Sans'),local('Noto Sans');unicode-range:U+202F}@font-face{font-family:'Bodoni secours';src:local('Arial'),local('Helvetica Neue'),local('Helvetica'),local('DejaVu Sans'),local('Liberation Sans'),local('Noto Sans');unicode-range:U+202F}@font-face{font-family:'DM secours';src:local('Arial'),local('Helvetica Neue'),local('Helvetica'),local('DejaVu Sans'),local('Liberation Sans'),local('Noto Sans');unicode-range:U+202F}</style>
-<link rel="modulepreload" href="/assets/js/site.js?v=1">
-<link rel="modulepreload" href="/assets/js/socle/index.js?v=1">
+<link rel="modulepreload" href="/assets/js/site.js?v=2">
+<link rel="modulepreload" href="/assets/js/socle/index.js?v=2">
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/vendor/SplitText.min.js" defer></script>
-<script type="module" src="/assets/js/site.js?v=1"></script>
+<script type="module" src="/assets/js/site.js?v=2"></script>
 <meta name="theme-color" content="#f4f2ee">
 <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
@@ -117,11 +117,14 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
     </p>
   </div>
   <div class="hero-toile">
-    <figure class="media hero-media" data-prioritaire data-iris-centre style="--cadrage:50% 50%">
+    <div class="hero-accroche">
+      <svg class="hero-fils" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 L4 100 M50 0 L96 100" vector-effect="non-scaling-stroke"/></svg>
+      <figure class="media hero-media" data-prioritaire data-iris-centre style="--cadrage:50% 50%">
   <picture>
-    <img src="/assets/images/oeuvres/n1388-1600.webp" srcset="/assets/images/oeuvres/n1388-480.webp 480w, /assets/images/oeuvres/n1388-960.webp 960w, /assets/images/oeuvres/n1388-1600.webp 1600w" sizes="(max-width: 760px) 60vw, 30vw" alt="N°1388, Marcel Baugier, 2024 : construction géométrique de bandes grises, aplats bleus, rouges et jaunes" width="1600" height="2408" fetchpriority="high" loading="eager" decoding="sync">
+    <img src="/assets/images/oeuvres/n1388-1600.webp" srcset="/assets/images/oeuvres/n1388-480.webp 480w, /assets/images/oeuvres/n1388-960.webp 960w, /assets/images/oeuvres/n1388-1600.webp 1600w" sizes="(max-width: 760px) 60vw, 34vw" alt="N°1388, Marcel Baugier, 2024 : construction géométrique de bandes grises, aplats bleus, rouges et jaunes" width="1600" height="2408" fetchpriority="high" loading="eager" decoding="sync">
   </picture>
 </figure>
+    </div>
     <p class="hero-cartel"><span>N°1388 · papier · 70 × 50 cm · 2024</span><span class="hero-cartel-sous">La dernière toile numérotée</span></p>
   </div>
 </section>
@@ -308,11 +311,18 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
   <p class="conteneur recentes-lien"><a href="/oeuvres" class="bouton bouton--contour" data-libelle="Œuvres">Toutes les œuvres</a></p>
 </section>
 <section class="atelier-bloc conteneur" id="atelier">
-  <figure class="media atelier-bloc-media" data-fx="parallaxe" style="--cadrage:50% 50%">
-  <picture><source media="(max-width: 760px) and (orientation: portrait)" srcset="/assets/images/atelier-galerie-mobile-640.webp 640w, /assets/images/atelier-galerie-mobile-1080.webp 1080w" sizes="(max-width: 760px) 100vw, 55vw">
-    <img src="/assets/images/atelier-galerie-1280.webp" srcset="/assets/images/atelier-galerie-640.webp 640w, /assets/images/atelier-galerie-1280.webp 1280w, /assets/images/atelier-galerie-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 55vw" alt="L’atelier-galerie de Marcel Baugier" width="1280" height="960" loading="lazy" decoding="async">
+  <div class="atelier-bloc-photos">
+    <figure class="media atelier-bloc-media" data-fx="parallaxe" style="--cadrage:50% 50%">
+  <picture><source media="(max-width: 760px) and (orientation: portrait)" srcset="/assets/images/atelier-galerie-mobile-640.webp 640w, /assets/images/atelier-galerie-mobile-1080.webp 1080w" sizes="(max-width: 760px) 100vw, 50vw">
+    <img src="/assets/images/atelier-galerie-1280.webp" srcset="/assets/images/atelier-galerie-640.webp 640w, /assets/images/atelier-galerie-1280.webp 1280w, /assets/images/atelier-galerie-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 50vw" alt="L’atelier-galerie de Marcel Baugier" width="1280" height="960" loading="lazy" decoding="async">
   </picture>
 </figure>
+    <figure class="media atelier-bloc-second" data-anime="rideau" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/atelier-verriere-1280.webp" srcset="/assets/images/atelier-verriere-640.webp 640w, /assets/images/atelier-verriere-1280.webp 1280w, /assets/images/atelier-verriere-1600.webp 1600w" sizes="(max-width: 760px) 55vw, 22vw" alt="L’atelier vu depuis la galerie, avec la verrière et les toiles en cours" width="1280" height="960" loading="lazy" decoding="async">
+  </picture>
+</figure>
+  </div>
   <div class="atelier-bloc-texte">
     <h2 data-anime="lignes">L’atelier des Tanneurs</h2>
     <p data-anime>Construit en 1985 par l’artiste dans une salle des anciennes tanneries de Barjols : l’atelier d’un côté, la galerie de l’autre, avec les toiles, les terres cuites polychromes et les sérigraphies.</p>
@@ -322,14 +332,14 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
     </dl>
     <p><a href="/atelier" class="bouton" data-libelle="L’atelier">Visiter l’atelier</a></p>
   </div>
-  <figure class="media atelier-bloc-portrait" data-anime="rideau" style="--cadrage:50% 50%">
-  <picture>
-    <img src="/assets/images/baugier-a-sa-table-1500.webp" srcset="/assets/images/baugier-a-sa-table-480.webp 480w, /assets/images/baugier-a-sa-table-960.webp 960w, /assets/images/baugier-a-sa-table-1500.webp 1500w" sizes="(max-width: 760px) 50vw, 18vw" alt="Marcel Baugier à sa table de travail, dans l’atelier" width="1500" height="2000" loading="lazy" decoding="async">
-  </picture>
-</figure>
 </section>
 <section class="louvre conteneur" id="parcours">
   <h2 data-anime="lignes">Du Louvre à Barjols</h2>
+  <figure class="media louvre-portrait" data-anime="rideau" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/baugier-a-sa-table-1500.webp" srcset="/assets/images/baugier-a-sa-table-480.webp 480w, /assets/images/baugier-a-sa-table-960.webp 960w, /assets/images/baugier-a-sa-table-1500.webp 1500w" sizes="(max-width: 760px) 100vw, 26vw" alt="Marcel Baugier à sa table de travail, dans l’atelier" width="1500" height="2000" loading="lazy" decoding="async">
+  </picture>
+</figure>
   <ol class="louvre-reperes" data-anime="cascade">
     <li><span class="louvre-date">1967-1970</span><p>Études d’arts plastiques à Paris. Il travaille au Louvre sur Delacroix, Poussin, Chardin et Rembrandt.</p></li><li><span class="louvre-date">1971</span><p>Professeur d’arts plastiques, en Provence. Premiers séjours réguliers en Italie.</p></li><li><span class="louvre-date">1980-1990</span><p>Période abstraite, recherches sur l’espace et la couleur. Il quitte l’huile pour l’acrylique.</p></li>
   </ol>
@@ -338,12 +348,19 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
     <ul class="villes" data-effet="villes-allumees">
       <li>Paris</li><li>Florence</li><li>Riyad</li><li>Sion</li><li>Gand</li><li>Aix-la-Chapelle</li><li>Garessio</li><li>Monaco</li><li>Menton</li><li>Nice</li><li>Cannes</li><li>Marseille</li><li>Avignon</li><li>Aix-en-Provence</li><li>Toulon</li><li>Hyères</li><li>Draguignan</li><li>Forcalquier</li><li>Gueugnon</li>
     </ul>
+    <p><a href="/parcours" class="bouton bouton--contour" data-libelle="Parcours">Tout le parcours</a></p>
   </div>
-  <p><a href="/parcours" class="bouton bouton--contour" data-libelle="Parcours">Tout le parcours</a></p>
 </section>
 <section class="fin fond-beton" id="venir">
   <div class="conteneur fin-grille">
-    <h2 data-anime="lignes">Voir les toiles en vrai</h2>
+    <div class="fin-titre">
+      <h2 data-anime="lignes">Voir les toiles en vrai</h2>
+      <figure class="media fin-photo" data-anime="rideau" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/tanneries-800.webp" srcset="/assets/images/tanneries-480.webp 480w, /assets/images/tanneries-800.webp 800w" sizes="(max-width: 760px) 100vw, 30vw" alt="Les bâtiments des anciennes tanneries, rue des Tanneurs à Barjols" width="800" height="600" loading="lazy" decoding="async">
+  </picture>
+</figure>
+    </div>
     <div>
       <p data-anime>L’atelier-galerie est ouvert toute l’année, tous les jours, selon l’office de tourisme Provence Verte &amp; Verdon. Un appel avant de venir est le plus sûr.</p>
       <p class="fin-actions">

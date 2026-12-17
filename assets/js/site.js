@@ -1,6 +1,6 @@
 /* Galerie Baugier : effets propres au site. Le socle gère l'ouverture, le voile, l'en-tête, les apparitions.
    Chaque effet propre porte data-effet="nom-du-plan". */
-import { demarrer, boucle, versObjet, quand, suivre, lacher, rafraichir } from './socle/index.js?v=1';
+import { demarrer, boucle, versObjet, quand, suivre, lacher, rafraichir } from './socle/index.js?v=2';
 
 const gsap = window.gsap, ScrollTrigger = window.ScrollTrigger;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -26,7 +26,8 @@ function toilesContreLeMur() {
   const places = $$('.toiles-place', section), etapes = $$('.toiles-etape', section);
   const dims = toiles.map((t) => ({ l: +t.style.getPropertyValue('--l'), h: +t.style.getPropertyValue('--h') }));
   const n = toiles.length;
-  const M = { pile: [], rail: [] };
+  const M = { pile: [], rail: [], final: [], tringle: 0, cmFinal: 1 };
+  const tringle = $('.toiles-tringle', section), regle = $('.toiles-regle', section);
 
   function mesurer() {
     const C = cadre.getBoundingClientRect();
@@ -40,6 +41,7 @@ function toilesContreLeMur() {
     const somme = dims.reduce((a, d) => a + d.l, 0), maxH = Math.max(...dims.map((d) => d.h));
     const cm = Math.max(0.2, Math.min(largeurDispo / somme, hauteurDispo / maxH));
     cadre.style.setProperty('--cm', cm + 'px');
+    cadre.style.setProperty('--cm-n', String(cm));
     const S = rel(scene), P = rel(pile), H = C.height;
     let curseur = P.x + P.w;
     const tel = telephone(), sol = rel($('.toiles-sol', section));
@@ -59,6 +61,20 @@ function toilesContreLeMur() {
       const L = rel(places[i]);
       M.rail[i] = { x: L.x + L.w / 2 - cx, y: L.y + L.h / 2 - cy, s: L.h / h };
     });
+    /* Accrochage final (ordinateur) : les cinq toiles se rapprochent et grandissent ensemble, toujours à l'échelle. */
+    const ecartF = 44, cmF = tel ? cm : Math.max(cm, Math.min((C.width * 0.86 - (n - 1) * ecartF) / somme, (H * 0.4) / maxH));
+    const ligne = tel ? null : H * 0.1;
+    let xF = (C.width - (somme * cmF + (n - 1) * ecartF)) / 2;
+    M.cmFinal = cmF;
+    M.tringle = tel ? 0 : ligne - rel(tringle).y - 10;
+    M.regle = tel ? 0 : (ligne + maxH * cmF + 18) - (rel(regle).y - (gsap.getProperty(regle, 'y') || 0));
+    toiles.forEach((t, i) => {
+      if (tel) { M.final[i] = M.rail[i]; return; }
+      const d = dims[i], k = parseFloat(t.style.height) / d.h;
+      const cx = S.x + S.w / 2, cy = S.y + S.h / 2;
+      M.final[i] = { x: xF + d.l * cmF / 2 - cx, y: ligne + d.h * cmF / 2 - cy, s: (d.h * cmF) / (d.h * k) };
+      xF += d.l * cmF + ecartF;
+    });
   }
   mesurer();
 
@@ -72,8 +88,9 @@ function toilesContreLeMur() {
   });
   etapes.forEach((e, k) => gsap.set(e, { visibility: k === 0 ? 'visible' : 'hidden' }));
   tl.set({}, {}, 0);
+  const PAS = 0.9;
   toiles.forEach((t, i) => {
-    const a = 0.15 + i;
+    const a = 0.1 + i * PAS;
     tl.set(t, { zIndex: 30 }, a)
       .fromTo(t, { x: () => M.pile[i].x, y: () => M.pile[i].y, scale: () => M.pile[i].s, rotation: -3 },
         { x: 0, y: 0, scale: 1, rotation: 0, duration: 0.22 }, a)
@@ -81,13 +98,19 @@ function toilesContreLeMur() {
       .set(etapes[i], { visibility: 'hidden' }, a + 0.08)
       .fromTo(etapes[i + 1], { visibility: 'hidden', clipPath: 'inset(0% 0% 100% 0%)' },
         { visibility: 'visible', clipPath: 'inset(0% 0% 0% 0%)', duration: 0.14, ease: 'power1.out' }, a + 0.14)
-      .fromTo(t, { x: 0, y: 0, scale: 1 }, { x: () => M.rail[i].x, y: () => M.rail[i].y, scale: () => M.rail[i].s, duration: 0.2 }, a + 0.8)
-      .set(t, { zIndex: 5 + i }, a + 1);
+      .fromTo(t, { x: 0, y: 0, scale: 1 }, { x: () => M.rail[i].x, y: () => M.rail[i].y, scale: () => M.rail[i].s, duration: 0.2 }, a + 0.68)
+      .set(t, { zIndex: 5 + i }, a + 0.88);
   });
-  const fin = 0.15 + n;
-  tl.set(etapes[n], { visibility: 'hidden' }, fin - 0.12)
-    .fromTo(etapes[n + 1], { visibility: 'hidden', clipPath: 'inset(0% 0% 100% 0%)' }, { visibility: 'visible', clipPath: 'inset(0% 0% 0% 0%)', duration: 0.16 }, fin - 0.12)
-    .set({}, {}, fin + 0.7);
+  const fin = 0.1 + n * PAS;
+  tl.set(etapes[n], { visibility: 'hidden' }, fin)
+    .addLabel('final', fin);
+  toiles.forEach((t, i) => tl.fromTo(t, { x: () => M.rail[i].x, y: () => M.rail[i].y, scale: () => M.rail[i].s },
+    { x: () => M.final[i].x, y: () => M.final[i].y, scale: () => M.final[i].s, duration: 0.4, ease: 'power3.inOut' }, fin + i * 0.03));
+  tl.fromTo(tringle, { y: 0 }, { y: () => M.tringle, duration: 0.4, ease: 'power3.inOut' }, fin)
+    .fromTo(regle, { y: 0 }, { y: () => M.regle, duration: 0.4, ease: 'power3.inOut' }, fin)
+    .fromTo(cadre, { '--cm-regle': () => parseFloat(cadre.style.getPropertyValue('--cm-n')) || 1 }, { '--cm-regle': () => M.cmFinal, duration: 0.4 }, fin)
+    .fromTo(etapes[n + 1], { visibility: 'hidden', clipPath: 'inset(0% 0% 100% 0%)' }, { visibility: 'visible', clipPath: 'inset(0% 0% 0% 0%)', duration: 0.16 }, fin + 0.3)
+    .set({}, {}, fin + 0.95);
   window.addEventListener('resize', () => { /* ScrollTrigger se rafraîchit seul ; mesurer() repasse par onRefreshInit. */ }, { passive: true });
 }
 
@@ -168,6 +191,11 @@ function catalogue() {
     });
     compte.textContent = String(n);
     vide.hidden = n > 0;
+    $$('[data-groupe]', cat).forEach((g) => {
+      const k = $$('.oe-carte:not(.cache)', g).length;
+      g.classList.toggle('vide', k === 0);
+      $('[data-groupe-compte]', g).textContent = String(k);
+    });
     $$('button[data-filtre]', cat).forEach((b) => b.setAttribute('aria-pressed', String(etat[b.dataset.filtre] === b.dataset.valeur)));
     if (ecrire) {
       const q = new URLSearchParams();

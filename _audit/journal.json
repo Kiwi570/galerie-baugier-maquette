@@ -90,7 +90,7 @@
           "etape": "livraison (suite)",
           "budget": 0,
           "debut": "2026-12-17T15:43:38+01:00",
-          "fin": "",
+          "fin": "2026-12-17T15:53:31+01:00",
           "horloge": true
         }
       ],
@@ -242,6 +242,107 @@
             "lien profond": 9,
             "section sans effet au défilement": 1,
             "effet du plan absent": 1
+          }
+        }
+      },
+      "effetsRetires": [],
+      "notes": ""
+    },
+    {
+      "version": 2,
+      "skill": "v11.2.4",
+      "perimetre": [],
+      "etapes": [
+        {
+          "etape": "audit d'expérience",
+          "budget": 25,
+          "debut": "2026-12-17T15:55:42+01:00",
+          "fin": "2026-12-17T16:03:49+01:00",
+          "horloge": true
+        },
+        {
+          "etape": "audit d'expérience (suite)",
+          "budget": 0,
+          "debut": "2026-12-17T16:03:49+01:00",
+          "fin": "2026-12-17T16:26:51+01:00",
+          "horloge": true
+        },
+        {
+          "etape": "corrections",
+          "budget": 0,
+          "debut": "2026-12-17T16:26:51+01:00",
+          "fin": "",
+          "horloge": true
+        }
+      ],
+      "attentes": [],
+      "allersRetours": 0,
+      "modules": [],
+      "moment": {
+        "famille": "",
+        "phrase": "",
+        "forme": "",
+        "avance": "",
+        "minutes": 0
+      },
+      "wouhaou": null,
+      "audit": {
+        "niveau": "",
+        "echecsPremierPassage": 2,
+        "passes": 3,
+        "minutesDePasses": 32,
+        "relances": 0,
+        "corrections": [],
+        "passesNotees": [
+          {
+            "id": "20261217-160349-complet",
+            "niveau": "complet",
+            "pages": "toutes",
+            "etapes": "toutes",
+            "debut": "2026-12-17T16:03:49+01:00",
+            "fin": "2026-12-17T16:25:31+01:00",
+            "minutes": 21.7,
+            "echecs": 2,
+            "aRegarder": 10,
+            "statut": "échecs",
+            "parControle": {
+              "élément recouvert": 1,
+              "lien profond": 1
+            }
+          },
+          {
+            "id": "20261217-162701-complet-partiel",
+            "niveau": "complet",
+            "pages": "toutes",
+            "etapes": "fichiers,mesures,parcours",
+            "debut": "2026-12-17T16:27:01+01:00",
+            "fin": "2026-12-17T16:36:40+01:00",
+            "minutes": 9.6,
+            "echecs": 0,
+            "aRegarder": 9,
+            "statut": "complet",
+            "parControle": {}
+          },
+          {
+            "id": "20261217-163644-standard-cible-partiel",
+            "niveau": "standard",
+            "pages": "/oeuvres",
+            "etapes": "mouvement",
+            "debut": "2026-12-17T16:36:44+01:00",
+            "fin": "2026-12-17T16:37:09+01:00",
+            "minutes": 0.4,
+            "echecs": 0,
+            "aRegarder": 0,
+            "statut": "complet",
+            "parControle": {}
+          }
+        ],
+        "premierPassage": {
+          "id": "20261217-160349-complet",
+          "echecs": 2,
+          "parControle": {
+            "élément recouvert": 1,
+            "lien profond": 1
           }
         }
       },

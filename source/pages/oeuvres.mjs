@@ -13,6 +13,16 @@ export function cartelTexte(c, o) {
   return m.join(' · ');
 }
 
+/* Cartel court de la grille : la période est déjà dans le titre du groupe. */
+function cartelCourt(c, o) {
+  if (!o.num && !o.format) return c.s('oeuvres.sansCartel');
+  const m = [o.num ? `N°${o.num}` : c.s('cartel.sansNumero')];
+  if (o.support) m.push(o.support.toLowerCase());
+  if (o.format) m.push(`${o.format[0]} × ${o.format[1]} cm`);
+  if (o.annee) m.push(String(o.annee));
+  return m.join(' · ');
+}
+
 const familleSupport = (s) => (!s ? 'autre' : s === 'Toile' ? 'toile' : s === 'Papier' ? 'papier' : s === 'Papier sur toile' ? 'papier-toile' : 'bois');
 
 export default (c) => {
@@ -56,14 +66,23 @@ export default (c) => {
       <p class="oe-compte" role="status" aria-live="polite"><span data-compte>${oeuvres.length}</span> ${c.t('oeuvres.oeuvres')}</p>
     </div>
   </div>
-  <ul class="conteneur oe-grille" data-anime="cascade">
-    ${oeuvres.map((o) => html`<li class="oe-carte" id="${o.id}" data-p="${o.periode}" data-s="${familleSupport(o.support)}">
-      <button type="button" class="oe-ouvrir" data-ouvrir="${o.id}" aria-label="${c.s('oeuvres.agrandir')} : ${cartelTexte(c, o)}">
-        ${c.media({ nom: `oeuvres/${o.id}`, alt: o.alt, classe: 'oe-media', sizes: '(max-width: 760px) 46vw, (max-width: 1100px) 30vw, 22vw', ratio: `${o.w} / ${o.h}` })}
-      </button>
-      <p class="oe-cartel">${cartelTexte(c, o)}${o.collection ? html`<br><span class="oe-collection">${o.collection}</span>` : ''}</p>
-    </li>`)}
-  </ul>
+  <div class="conteneur oe-groupes">
+    ${[2010, 2000, 1990, 1980].map((p) => { const liste = oeuvres.filter((o) => o.periode === p); return html`<div class="oe-groupe" data-groupe="${p}" role="group" aria-labelledby="g-${p}">
+      <header class="oe-groupe-tete">
+        <h2 id="g-${p}" data-anime="lignes">${c.t(`cartel.periode${p}`)}</h2>
+        <p class="oe-groupe-phrase">${c.t(`oeuvres.phrase${p}`)}</p>
+        <p class="oe-groupe-nombre"><span data-groupe-compte>${liste.length}</span> ${c.t('oeuvres.oeuvres')}</p>
+      </header>
+      <ul class="oe-rangees">
+        ${liste.map((o) => html`<li class="oe-carte" id="${o.id}" data-p="${o.periode}" data-s="${familleSupport(o.support)}" style="--r:${(o.w / o.h).toFixed(3)}">
+          <button type="button" class="oe-ouvrir" data-ouvrir="${o.id}" aria-label="${c.s('oeuvres.agrandir')} : ${cartelTexte(c, o)}">
+            ${c.media({ nom: `oeuvres/${o.id}`, alt: o.alt, classe: 'oe-media', sizes: '(max-width: 760px) 50vw, 25vw', ratio: `${o.w} / ${o.h}` })}
+          </button>
+          <p class="oe-cartel">${cartelCourt(c, o)}${o.collection ? html`<br><span class="oe-collection">${o.collection}</span>` : ''}</p>
+        </li>`)}
+      </ul>
+    </div>`; })}
+  </div>
   <p class="conteneur oe-vide" data-vide hidden>${c.t('oeuvres.vide')}</p>
 </section>
 

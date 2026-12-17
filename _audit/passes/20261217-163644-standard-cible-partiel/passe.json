@@ -1,0 +1,16 @@
+{
+ "id": "20261217-163644-standard-cible-partiel",
+ "date": "2026-12-17T15:37:09.465Z",
+ "date_locale": "2026-12-17T16:37:09+01:00",
+ "niveau": "standard",
+ "pages": "/oeuvres",
+ "etapes": [
+  "mouvement"
+ ],
+ "version": "2",
+ "echecs": 0,
+ "aRegarder": 0,
+ "nonLances": 0,
+ "manquants": 0,
+ "statut": "complet"
+}

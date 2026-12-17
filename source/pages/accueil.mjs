@@ -43,7 +43,10 @@ export default (c) => {
     </p>
   </div>
   <div class="hero-toile">
-    ${c.media({ nom: 'oeuvres/n1388', alt: c.s('accueil.hero.alt'), priorite: true, classe: 'hero-media', sizes: '(max-width: 760px) 60vw, 30vw', attrs: 'data-iris-centre' })}
+    <div class="hero-accroche">
+      <svg class="hero-fils" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 L4 100 M50 0 L96 100" vector-effect="non-scaling-stroke"/></svg>
+      ${c.media({ nom: 'oeuvres/n1388', alt: c.s('accueil.hero.alt'), priorite: true, classe: 'hero-media', sizes: '(max-width: 760px) 60vw, 34vw', attrs: 'data-iris-centre' })}
+    </div>
     <p class="hero-cartel"><span>${c.t('accueil.hero.cartel')}</span><span class="hero-cartel-sous">${c.t('accueil.hero.cartelSous')}</span></p>
   </div>
 </section>
@@ -110,7 +113,10 @@ export default (c) => {
 </section>
 
 <section class="atelier-bloc conteneur" id="atelier">
-  ${c.media({ nom: 'atelier-galerie', alt: c.s('pages.atelier.partageAlt'), classe: 'atelier-bloc-media', sizes: '(max-width: 760px) 100vw, 55vw', attrs: 'data-fx="parallaxe"' })}
+  <div class="atelier-bloc-photos">
+    ${c.media({ nom: 'atelier-galerie', alt: c.s('pages.atelier.partageAlt'), classe: 'atelier-bloc-media', sizes: '(max-width: 760px) 100vw, 50vw', attrs: 'data-fx="parallaxe"' })}
+    ${c.media({ nom: 'atelier-verriere', alt: c.s('atelier.altVerriere'), classe: 'atelier-bloc-second', sizes: '(max-width: 760px) 55vw, 22vw', attrs: 'data-anime="rideau"' })}
+  </div>
   <div class="atelier-bloc-texte">
     <h2 data-anime="lignes">${c.t('accueil.atelier.titre')}</h2>
     <p data-anime>${c.t('accueil.atelier.texte')}</p>
@@ -120,11 +126,11 @@ export default (c) => {
     </dl>
     <p>${c.lien('atelier', { classe: 'bouton', texte: c.t('accueil.atelier.lien') })}</p>
   </div>
-  ${c.media({ nom: 'baugier-a-sa-table', alt: c.s('accueil.atelier.altPortrait'), classe: 'atelier-bloc-portrait', sizes: '(max-width: 760px) 50vw, 18vw', attrs: 'data-anime="rideau"' })}
 </section>
 
 <section class="louvre conteneur" id="parcours">
   <h2 data-anime="lignes">${c.t('accueil.parcours.titre')}</h2>
+  ${c.media({ nom: 'baugier-a-sa-table', alt: c.s('accueil.atelier.altPortrait'), classe: 'louvre-portrait', sizes: '(max-width: 760px) 100vw, 26vw', attrs: 'data-anime="rideau"' })}
   <ol class="louvre-reperes" data-anime="cascade">
     ${[1, 2, 3].map((k) => html`<li><span class="louvre-date">${c.t(`accueil.parcours.r${k}date`)}</span><p>${c.t(`accueil.parcours.r${k}texte`)}</p></li>`)}
   </ol>
@@ -133,13 +139,16 @@ export default (c) => {
     <ul class="villes" data-effet="villes-allumees">
       ${c.donnees.expositions.villes.map((v) => html`<li>${v}</li>`)}
     </ul>
+    <p>${c.lien('parcours', { classe: 'bouton bouton--contour', texte: c.t('accueil.parcours.lien') })}</p>
   </div>
-  <p>${c.lien('parcours', { classe: 'bouton bouton--contour', texte: c.t('accueil.parcours.lien') })}</p>
 </section>
 
 <section class="fin fond-beton" id="venir">
   <div class="conteneur fin-grille">
-    <h2 data-anime="lignes">${c.t('accueil.fin.titre')}</h2>
+    <div class="fin-titre">
+      <h2 data-anime="lignes">${c.t('accueil.fin.titre')}</h2>
+      ${c.media({ nom: 'tanneries', alt: c.s('atelier.altTanneries'), classe: 'fin-photo', sizes: '(max-width: 760px) 100vw, 30vw', attrs: 'data-anime="rideau"' })}
+    </div>
     <div>
       <p data-anime>${c.t('accueil.fin.texte')}</p>
       <p class="fin-actions">

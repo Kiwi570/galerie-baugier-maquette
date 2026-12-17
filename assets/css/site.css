@@ -47,8 +47,14 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -.01em; font-variation-settings: 
 .hero-intro { max-width: 32em; font-size: clamp(1.05rem, 1rem + .3vw, 1.25rem); }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin: 0; }
 .hero-info { font-weight: 600; }
-.hero-toile { justify-self: center; display: grid; gap: 14px; justify-items: start; }
-.hero-media { height: min(68svh, 720px); aspect-ratio: 1329 / 2000; box-shadow: 0 30px 40px -26px rgba(29, 28, 26, .55), 0 2px 4px rgba(29, 28, 26, .12); background: none; }
+.hero { --fil-h: clamp(44px, 9vh, 96px); }
+.hero::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--entete-h) + 18px); height: 2px; background: color-mix(in srgb, var(--texte) 22%, var(--fond)); z-index: -1; }
+.hero-toile { justify-self: center; align-self: start; display: grid; gap: 14px; justify-items: start; margin-top: calc(var(--fil-h) - 6px); }
+.hero-accroche { position: relative; }
+.hero-fils { position: absolute; left: 0; bottom: 100%; width: 100%; height: var(--fil-h); overflow: visible; }
+.hero-fils path { fill: none; stroke: #6f6a61; stroke-width: 1.2; }
+.hero-accroche::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + var(--fil-h) - 10px); width: 10px; height: 10px; margin-left: -5px; border-radius: 2px; background: #6f6a61; }
+.hero-media { height: min(calc(100svh - var(--entete-h) - var(--fil-h) - 96px), 800px, 58vw); aspect-ratio: 1329 / 2000; box-shadow: 0 30px 40px -26px rgba(29, 28, 26, .55), 0 2px 4px rgba(29, 28, 26, .12); background: none; }
 .hero-cartel { margin: 0; font-size: .95rem; display: grid; }
 .hero-cartel-sous { color: var(--texte-doux); }
 /* États de départ de l'ouverture (avant l'animation du projet). */
@@ -59,19 +65,21 @@ html.js:not(.secours)[data-arrivee="voile"]:not(.hero-arrive) :is(.hero-ligne, .
 @media (max-width: 760px) {
   .hero { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 18px; min-height: 100svh; }
   .hero-titre { font-size: clamp(3rem, 17vw, 5rem); }
-  .hero-toile { grid-row: 2; justify-self: start; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 14px; }
+  .hero-toile { grid-row: 2; justify-self: start; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 14px; margin-top: 0; }
+  .hero::before, .hero-fils, .hero-accroche::before { display: none; }
   .hero-media { height: min(36svh, 330px); }
   .hero-texte { display: contents; }
   .hero-titre { grid-row: 1; }
   .hero-actions { grid-row: 3; }
   .hero-intro { grid-row: 4; margin: 0; }
 }
-@media (max-height: 820px) and (min-width: 761px) { .hero-titre { font-size: clamp(3rem, min(9vw, 15vh), 8rem); } .hero-media { height: 62svh; } }
-@media (max-height: 500px) and (min-width: 761px) { .hero-titre { font-size: 2.8rem; } .hero-media { height: 66svh; } .hero-cartel-sous { display: none; } }
+@media (max-height: 820px) and (min-width: 761px) { .hero-titre { font-size: clamp(3rem, min(9vw, 15vh), 8rem); } }
+@media (max-height: 500px) and (min-width: 761px) { .hero { --fil-h: 26px; } .hero-titre { font-size: 2.8rem; } .hero-media { height: calc(100svh - var(--entete-h) - 70px); } .hero-cartel-sous { display: none; } }
 
 /* ---------- Le moment : les toiles contre le mur. ---------- */
 .toiles { position: relative; background: var(--mur); }
-html.js:not(.secours) .toiles { height: 700svh; }
+html.js:not(.secours) .toiles { height: 760svh; }
+@media (min-width: 761px) { .toiles-etape--fin { align-self: end; padding-bottom: 2vh; } }
 .toiles-cadre { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-rows: 30% minmax(0, 1fr) 12%;
   grid-template-areas: "rail rail" "texte scene" "sol sol"; column-gap: clamp(20px, 4vw, 64px); padding: 0 var(--gouttiere); }
 html.js:not(.secours) .toiles-cadre { position: sticky; top: 0; height: 100svh; overflow: clip; }
@@ -91,18 +99,24 @@ html.js:not(.secours) .toiles-etape:not([data-etape="0"]) { visibility: hidden; 
 .toiles-scene { grid-area: scene; min-height: 0; margin: 2vh 0; }
 .toiles-sol { grid-area: sol; position: relative; margin-inline: calc(-1 * var(--gouttiere)); background: var(--beton); color: #f1eee8; }
 .toiles-pile { position: absolute; right: var(--gouttiere); bottom: 100%; width: 34%; height: 1px; }
-.toiles-regle { position: absolute; right: 0; bottom: 10px; display: flex; align-items: center; gap: 10px; font-size: .95rem; }
-.toiles-regle-trait { display: block; width: calc(100 * var(--cm, 1px)); height: 10px; border: 1px solid currentColor; border-top: 0; }
+.toiles-regle { position: absolute; right: 0; bottom: 10px; font-weight: 600; display: flex; align-items: center; gap: 10px; font-size: .95rem; }
+.toiles-regle-trait { display: block; width: calc(100px * var(--cm-regle, var(--cm-n, 1))); height: 12px; border: 2px solid currentColor; border-top: 0; }
 .toiles-liste { list-style: none; margin: 0; padding: 0; }
 html.js:not(.secours) .toiles-liste { position: absolute; inset: 0; pointer-events: none; }
 html.js:not(.secours) .toile { position: absolute; left: 0; top: 0; width: 100px; height: 100px; perspective: 1600px; will-change: transform; }
 .toile-pivot { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
 .toile-face { position: absolute; inset: 0; margin: 0; backface-visibility: hidden; box-shadow: 0 18px 30px -18px rgba(29, 28, 26, .6); }
 .toile-dos { position: absolute; inset: 0; transform: rotateY(180deg); background:
+  linear-gradient(135deg, #8d7048 0 9%, transparent 9%) top left / 18% 18% no-repeat, linear-gradient(225deg, #8d7048 0 9%, transparent 9%) top right / 18% 18% no-repeat,
+  linear-gradient(45deg, #8d7048 0 9%, transparent 9%) bottom left / 18% 18% no-repeat, linear-gradient(315deg, #8d7048 0 9%, transparent 9%) bottom right / 18% 18% no-repeat,
+  linear-gradient(var(--bois), var(--bois)) center / 100% var(--traverse-h, 0%) no-repeat, linear-gradient(var(--bois), var(--bois)) center / var(--traverse-l, 0%) 100% no-repeat,
+  linear-gradient(90deg, rgba(0, 0, 0, .25), transparent 40%) top / 100% 7% no-repeat,
   linear-gradient(var(--bois), var(--bois)) top / 100% 7% no-repeat, linear-gradient(var(--bois), var(--bois)) bottom / 100% 7% no-repeat,
   linear-gradient(var(--bois), var(--bois)) left / 7% 100% no-repeat, linear-gradient(var(--bois), var(--bois)) right / 7% 100% no-repeat,
   repeating-linear-gradient(90deg, rgba(0, 0, 0, .05) 0 1px, transparent 1px 3px), repeating-linear-gradient(0deg, rgba(0, 0, 0, .04) 0 1px, transparent 1px 3px), var(--lin);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .18), 0 10px 18px -12px rgba(0, 0, 0, .55); }
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .18), inset 0 0 18px rgba(80, 60, 30, .25), 0 14px 24px -12px rgba(0, 0, 0, .6); }
+.toile[style*="--l:240"] .toile-dos, .toile[style*="--l:106"] .toile-dos { --traverse-l: 5%; }
+.toile[style*="--l:240"] .toile-dos { --traverse-h: 6%; }
 .toile-etiquette { position: absolute; left: 50%; top: 50%; translate: -50% -50%; background: #fbfaf6; color: #1d1c1a; font-size: 13px; line-height: 1.3; padding: 5px 9px; text-align: center; white-space: nowrap; box-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
 /* Sans JavaScript et en secours : les cinq toiles en rangée, faces visibles, étapes lisibles. */
 :is(html:not(.js), html.secours) .toiles-cadre { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "texte" "liste"; padding-block: 64px; }
@@ -156,22 +170,23 @@ html:not(.js) .vautrin-trait, html.secours .vautrin-trait { --trait: 1; }
 }
 
 /* ---------- L'atelier des Tanneurs. ---------- */
-.atelier-bloc { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: clamp(24px, 4vw, 56px); padding-block: clamp(72px, 11vw, 140px); align-items: center; }
-.atelier-bloc-media { grid-row: 1 / 3; aspect-ratio: 4 / 3; }
+.atelier-bloc { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); padding-block: clamp(72px, 11vw, 140px); align-items: center; }
+.atelier-bloc-photos { position: relative; padding-bottom: clamp(40px, 8vw, 110px); padding-right: clamp(24px, 6vw, 90px); }
+.atelier-bloc-media { aspect-ratio: 4 / 3; }
+.atelier-bloc-second { position: absolute; right: 0; bottom: 0; width: 42%; aspect-ratio: 3 / 4; box-shadow: 0 20px 34px -20px rgba(29, 28, 26, .55); border: 6px solid var(--fond); }
 .atelier-bloc-texte h2 { font-size: clamp(2.2rem, 1.4rem + 3vw, 4.2rem); }
-.atelier-bloc-portrait { width: min(220px, 50%); aspect-ratio: 3 / 4; justify-self: start; }
 .atelier-chiffres { display: flex; flex-wrap: wrap; gap: 20px 40px; margin: 8px 0 24px; }
 .atelier-chiffres dt { font-family: var(--police-titres); font-size: clamp(2.6rem, 2rem + 2vw, 3.8rem); line-height: 1; font-variant-numeric: tabular-nums; }
 .atelier-chiffres dd { margin: 4px 0 0; font-size: .95rem; }
 .atelier-annee span { display: inline-block; transform-origin: 0 100%; }
 @media (max-width: 760px) {
   .atelier-bloc { grid-template-columns: minmax(0, 1fr); }
-  .atelier-bloc-media { grid-row: auto; order: 2; }
-  .atelier-bloc-portrait { order: 3; }
+  .atelier-bloc-photos { order: 2; padding-right: 18%; padding-bottom: 22%; }
 }
 
 /* ---------- Du Louvre à Barjols. ---------- */
-.louvre { padding-block: clamp(56px, 9vw, 120px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(32px, 6vw, 96px); align-items: start; }
+.louvre { padding-block: clamp(56px, 9vw, 120px); display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(28px, 4vw, 64px); align-items: start; }
+.louvre-portrait { aspect-ratio: 3 / 4; }
 .louvre h2 { grid-column: 1 / -1; font-size: clamp(2.4rem, 1.4rem + 4vw, 5rem); margin: 0; }
 .louvre-reperes { list-style: none; padding: 0; margin: 0; display: grid; gap: 22px; }
 .louvre-reperes li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 16px; border-top: 1px solid var(--ligne); padding-top: 14px; }
@@ -182,12 +197,14 @@ html:not(.js) .vautrin-trait, html.secours .vautrin-trait { --trait: 1; }
 .villes li { position: relative; padding-left: .55em; }
 .villes li::before { content: ""; position: absolute; left: 0; top: .5em; width: .26em; height: .26em; border-radius: 50%; background: var(--accent); transform: scale(var(--allume, 0)); }
 html:not(.js) .villes li, html.secours .villes li { --allume: 1; }
-@media (max-width: 760px) { .louvre { grid-template-columns: minmax(0, 1fr); } .louvre-reperes li { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+@media (max-width: 1000px) { .louvre { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); } .louvre-villes { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .louvre { grid-template-columns: minmax(0, 1fr); } .louvre-portrait { width: 70%; } .louvre-reperes li { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
 
 /* ---------- Venir voir les toiles. ---------- */
 .fin { padding-block: clamp(72px, 12vw, 160px); }
 .fin-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(32px, 6vw, 96px); align-items: start; }
-.fin h2 { font-size: clamp(2.6rem, 1.4rem + 5vw, 6rem); font-style: italic; margin: 0; }
+.fin h2 { font-size: clamp(2.6rem, 1.4rem + 5vw, 6rem); font-style: italic; margin: 0 0 .5em; }
+.fin-photo { aspect-ratio: 4 / 3; max-width: 420px; }
 .fin-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .fin .bouton--contour { color: var(--texte); }
 .fin-adresse { font-weight: 600; }
@@ -226,8 +243,17 @@ html:not(.entete-cache) .oe-filtres { top: var(--entete-h); }
 .oe-filtre-groupe button { min-height: 44px; min-width: 44px; padding: 0 14px; border: 1px solid var(--ligne); background: transparent; border-radius: 999px; font-size: .95rem; }
 .oe-filtre-groupe button[aria-pressed="true"] { background: var(--texte); color: var(--fond); border-color: var(--texte); }
 .oe-compte { margin: 0 0 0 auto; font-size: .95rem; font-variant-numeric: tabular-nums; }
-.oe-grille { list-style: none; padding: 0; columns: 4 240px; column-gap: clamp(16px, 2.4vw, 36px); }
-.oe-carte { break-inside: avoid; margin-bottom: clamp(24px, 3vw, 40px); }
+/* Grille par période, en rangées de même hauteur (largeur proportionnelle au format de chaque toile). */
+.oe-groupes { display: grid; gap: clamp(56px, 8vw, 104px); }
+.oe-groupe-tete { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto; align-items: baseline; gap: 8px 32px; border-top: 1px solid var(--texte); padding-top: 14px; margin-bottom: clamp(20px, 3vw, 36px); }
+.oe-groupe-tete h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.6rem); margin: 0; font-style: italic; }
+.oe-groupe-phrase { margin: 0; max-width: 40em; font-family: var(--police-titres); font-size: clamp(1.05rem, 1rem + .3vw, 1.25rem); }
+.oe-groupe-nombre { margin: 0; font-size: .95rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.oe-rangees { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: clamp(20px, 2.4vw, 34px) clamp(14px, 1.8vw, 26px); align-items: flex-start; }
+.oe-rangees::after { content: ""; flex: 10 1 0; }
+.oe-carte { --rang: 250px; flex: var(--r, 1) 1 calc(var(--r, 1) * var(--rang)); min-width: 0; }
+.oe-groupe.vide { display: none; }
+@media (max-width: 760px) { .oe-carte { --rang: 120px; } .oe-groupe-tete { grid-template-columns: minmax(0, 1fr) auto; } .oe-groupe-phrase { grid-column: 1 / -1; grid-row: 2; } }
 .oe-carte.cache { display: none; }
 .oe-ouvrir { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .oe-media { background: var(--mur); box-shadow: 0 12px 22px -16px rgba(29, 28, 26, .5); }
@@ -238,7 +264,6 @@ html:not(.entete-cache) .oe-filtres { top: var(--entete-h); }
   .oe-filtres-rangee { gap: 6px 16px; }
   .oe-filtre-groupe { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 2px; }
   .oe-filtre-groupe button { flex: none; }
-  .oe-grille { columns: 2 140px; }
   .oe-compte { margin-left: 0; }
 }
 
